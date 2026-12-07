@@ -1,0 +1,366 @@
+{
+  "model": "typesafe/jev-1.13",
+  "createdAt": "2026-11-01T21:59:50.696Z",
+  "note": "Exploratory: judge prompt and some pairs were examined before this run; this is not a blind or independent confirmation. Only the decision criterion was evaluated, not live latency.",
+  "reviewRule": "reject below 55; review scores 55 to below 82 or overlapping words; accept remaining scores",
+  "sensitivity": 0.9,
+  "specificity": 0.9,
+  "balancedAccuracy": 0.9,
+  "reviewed": 36,
+  "errors": [
+    {
+      "a": "باربر",
+      "b": "چمدان",
+      "expected": true,
+      "score": 56.81,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "پاییز",
+      "b": "خزان",
+      "expected": true,
+      "score": 62.84,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "سنگ",
+      "b": "سنگر",
+      "expected": false,
+      "score": 70.23,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "سرب",
+      "b": "سرباز",
+      "expected": false,
+      "score": 66.55,
+      "reviewed": true,
+      "accepted": true
+    }
+  ],
+  "rows": [
+    {
+      "a": "جوراب",
+      "b": "مچ",
+      "expected": true,
+      "score": 58.56,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "خودکار",
+      "b": "جوهر",
+      "expected": true,
+      "score": 57.04,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "کشاورز",
+      "b": "مزرعه",
+      "expected": true,
+      "score": 73.81,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "باربر",
+      "b": "چمدان",
+      "expected": true,
+      "score": 56.81,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "سفال",
+      "b": "کوزه",
+      "expected": true,
+      "score": 66,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "معمار",
+      "b": "ساختمان",
+      "expected": true,
+      "score": 72.3,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "چراغ",
+      "b": "روشنایی",
+      "expected": true,
+      "score": 86.43,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "قهوه",
+      "b": "کافئین",
+      "expected": true,
+      "score": 80.62,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "نوازنده",
+      "b": "ساز",
+      "expected": true,
+      "score": 74.4,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "روستا",
+      "b": "ده",
+      "expected": true,
+      "score": 68.5,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "پاییز",
+      "b": "خزان",
+      "expected": true,
+      "score": 62.84,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "سفر",
+      "b": "مسافرت",
+      "expected": true,
+      "score": 89.67,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "قهرمان",
+      "b": "پهلوان",
+      "expected": true,
+      "score": 79.58,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "دانشمند",
+      "b": "پژوهشگر",
+      "expected": true,
+      "score": 77.46,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "آشپز",
+      "b": "غذا",
+      "expected": true,
+      "score": 80.32,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "زنبور",
+      "b": "عسل",
+      "expected": true,
+      "score": 77.82,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "بذر",
+      "b": "کشاورزی",
+      "expected": true,
+      "score": 69.39,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "قطار",
+      "b": "ریل",
+      "expected": true,
+      "score": 74.73,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "پنبه",
+      "b": "پارچه",
+      "expected": true,
+      "score": 76.7,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "پرچم",
+      "b": "کشور",
+      "expected": true,
+      "score": 74.49,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "سنجاق",
+      "b": "تلسکوپ",
+      "expected": false,
+      "score": 46.18,
+      "reviewed": false,
+      "accepted": false
+    },
+    {
+      "a": "تابستان",
+      "b": "دفترچه",
+      "expected": false,
+      "score": 60.55,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "کوسه",
+      "b": "سرامیک",
+      "expected": false,
+      "score": 64.77,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "گلدوزی",
+      "b": "بانکدار",
+      "expected": false,
+      "score": 55.27,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "تاکسی",
+      "b": "شهاب",
+      "expected": false,
+      "score": 50,
+      "reviewed": false,
+      "accepted": false
+    },
+    {
+      "a": "سنجاب",
+      "b": "موسیقی‌دان",
+      "expected": false,
+      "score": 55.94,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "کتری",
+      "b": "دندانپزشکی",
+      "expected": false,
+      "score": 62.26,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "شهاب‌سنگ",
+      "b": "شیرینی‌پزی",
+      "expected": false,
+      "score": 63.77,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "اتوبوس",
+      "b": "زیست‌شناسی",
+      "expected": false,
+      "score": 63.53,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "حوله",
+      "b": "مورخ",
+      "expected": false,
+      "score": 56.62,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "سنگ",
+      "b": "سنگر",
+      "expected": false,
+      "score": 70.23,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "سرب",
+      "b": "سرباز",
+      "expected": false,
+      "score": 66.55,
+      "reviewed": true,
+      "accepted": true
+    },
+    {
+      "a": "دانه",
+      "b": "دانش",
+      "expected": false,
+      "score": 72.34,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "تپه",
+      "b": "تپش",
+      "expected": false,
+      "score": 65.74,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "تاب",
+      "b": "تابلو",
+      "expected": false,
+      "score": 70.61,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "خار",
+      "b": "خارج",
+      "expected": false,
+      "score": 74.26,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "برق",
+      "b": "برقراری",
+      "expected": false,
+      "score": 64.65,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "نماز",
+      "b": "نمایش",
+      "expected": false,
+      "score": 64.73,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "مس",
+      "b": "مسجد",
+      "expected": false,
+      "score": 68.48,
+      "reviewed": true,
+      "accepted": false
+    },
+    {
+      "a": "قند",
+      "b": "قنداق",
+      "expected": false,
+      "score": 73.67,
+      "reviewed": true,
+      "accepted": false
+    }
+  ]
+}

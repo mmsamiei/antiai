@@ -1,0 +1,1011 @@
+{
+  "model": "typesafe/jev-1.13",
+  "createdAt": "2026-11-01T22:00:22.203Z",
+  "note": "Exploratory: judge prompt and some pairs were examined before this run; this is not a blind or independent confirmation. Only the decision criterion was evaluated, not live latency.",
+  "reviewRule": "reject below 55; review scores 55 to below 82 or overlapping words; accept remaining scores",
+  "sensitivity": 0.98,
+  "specificity": 1,
+  "balancedAccuracy": 0.99,
+  "reviewed": 87,
+  "errors": [
+    {
+      "a": "پرنده",
+      "b": "لانه",
+      "expected": true,
+      "split": "train",
+      "score": 62.23,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 317
+    }
+  ],
+  "rows": [
+    {
+      "a": "پسته",
+      "b": "بادام",
+      "expected": true,
+      "split": "train",
+      "score": 77.13,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 568
+    },
+    {
+      "a": "کفش",
+      "b": "پا",
+      "expected": true,
+      "split": "train",
+      "score": 80.09,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 401
+    },
+    {
+      "a": "درخت",
+      "b": "چوب",
+      "expected": true,
+      "split": "train",
+      "score": 80.97,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 377
+    },
+    {
+      "a": "سگ",
+      "b": "گربه",
+      "expected": true,
+      "split": "train",
+      "score": 82.92,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "کتاب",
+      "b": "کتابخانه",
+      "expected": true,
+      "split": "test",
+      "score": 84.77,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 272
+    },
+    {
+      "a": "دریا",
+      "b": "ماهی",
+      "expected": true,
+      "split": "train",
+      "score": 78.33,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 970
+    },
+    {
+      "a": "مدرسه",
+      "b": "معلم",
+      "expected": true,
+      "split": "train",
+      "score": 78.17,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 239
+    },
+    {
+      "a": "باران",
+      "b": "چتر",
+      "expected": true,
+      "split": "train",
+      "score": 74.19,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 262
+    },
+    {
+      "a": "آتش",
+      "b": "دود",
+      "expected": true,
+      "split": "train",
+      "score": 63.16,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 264
+    },
+    {
+      "a": "چای",
+      "b": "قوری",
+      "expected": true,
+      "split": "test",
+      "score": 81.87,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 264
+    },
+    {
+      "a": "ماشین",
+      "b": "چرخ",
+      "expected": true,
+      "split": "train",
+      "score": 75.66,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 259
+    },
+    {
+      "a": "پرنده",
+      "b": "بال",
+      "expected": true,
+      "split": "train",
+      "score": 63.61,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 241
+    },
+    {
+      "a": "خانه",
+      "b": "اتاق",
+      "expected": true,
+      "split": "train",
+      "score": 72.75,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 261
+    },
+    {
+      "a": "در",
+      "b": "کلید",
+      "expected": true,
+      "split": "train",
+      "score": 65.58,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 227
+    },
+    {
+      "a": "نان",
+      "b": "گندم",
+      "expected": true,
+      "split": "test",
+      "score": 67.45,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 262
+    },
+    {
+      "a": "پزشک",
+      "b": "بیمار",
+      "expected": true,
+      "split": "train",
+      "score": 78.64,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 219
+    },
+    {
+      "a": "برف",
+      "b": "سرما",
+      "expected": true,
+      "split": "train",
+      "score": 76.25,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 273
+    },
+    {
+      "a": "خورشید",
+      "b": "نور",
+      "expected": true,
+      "split": "train",
+      "score": 62.05,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 234
+    },
+    {
+      "a": "ماه",
+      "b": "ستاره",
+      "expected": true,
+      "split": "train",
+      "score": 65.12,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 225
+    },
+    {
+      "a": "دوچرخه",
+      "b": "رکاب",
+      "expected": true,
+      "split": "test",
+      "score": 62.15,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 219
+    },
+    {
+      "a": "رود",
+      "b": "آب",
+      "expected": true,
+      "split": "train",
+      "score": 62.35,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 232
+    },
+    {
+      "a": "گل",
+      "b": "باغ",
+      "expected": true,
+      "split": "train",
+      "score": 74.23,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 229
+    },
+    {
+      "a": "قاشق",
+      "b": "چنگال",
+      "expected": true,
+      "split": "train",
+      "score": 76.67,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 228
+    },
+    {
+      "a": "مادر",
+      "b": "پدر",
+      "expected": true,
+      "split": "train",
+      "score": 77.91,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 225
+    },
+    {
+      "a": "دست",
+      "b": "انگشت",
+      "expected": true,
+      "split": "test",
+      "score": 77.21,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 262
+    },
+    {
+      "a": "ساعت",
+      "b": "زمان",
+      "expected": true,
+      "split": "train",
+      "score": 63.73,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 259
+    },
+    {
+      "a": "سیب",
+      "b": "میوه",
+      "expected": true,
+      "split": "train",
+      "score": 82.04,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "تلفن",
+      "b": "تماس",
+      "expected": true,
+      "split": "train",
+      "score": 78.16,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 248
+    },
+    {
+      "a": "درد",
+      "b": "رنج",
+      "expected": true,
+      "split": "train",
+      "score": 65.95,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 237
+    },
+    {
+      "a": "شادی",
+      "b": "خوشحالی",
+      "expected": true,
+      "split": "test",
+      "score": 85.6,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "خشم",
+      "b": "عصبانیت",
+      "expected": true,
+      "split": "train",
+      "score": 75.28,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 273
+    },
+    {
+      "a": "راه",
+      "b": "مسیر",
+      "expected": true,
+      "split": "train",
+      "score": 80.63,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 932
+    },
+    {
+      "a": "سریع",
+      "b": "تند",
+      "expected": true,
+      "split": "train",
+      "score": 62.53,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 221
+    },
+    {
+      "a": "زیبا",
+      "b": "قشنگ",
+      "expected": true,
+      "split": "train",
+      "score": 91.26,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "دوست",
+      "b": "رفیق",
+      "expected": true,
+      "split": "test",
+      "score": 85.31,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "کوه",
+      "b": "قله",
+      "expected": true,
+      "split": "train",
+      "score": 71.73,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 232
+    },
+    {
+      "a": "جنگل",
+      "b": "درخت",
+      "expected": true,
+      "split": "train",
+      "score": 83.03,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "موسیقی",
+      "b": "آهنگ",
+      "expected": true,
+      "split": "train",
+      "score": 91.02,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "پول",
+      "b": "سکه",
+      "expected": true,
+      "split": "train",
+      "score": 83.31,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "قفل",
+      "b": "کلید",
+      "expected": true,
+      "split": "test",
+      "score": 66.66,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 255
+    },
+    {
+      "a": "پنجره",
+      "b": "شیشه",
+      "expected": true,
+      "split": "train",
+      "score": 74.59,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 227
+    },
+    {
+      "a": "قایق",
+      "b": "دریا",
+      "expected": true,
+      "split": "train",
+      "score": 77.26,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 333
+    },
+    {
+      "a": "دانشجو",
+      "b": "دانشگاه",
+      "expected": true,
+      "split": "train",
+      "score": 86.23,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "یخ",
+      "b": "سرما",
+      "expected": true,
+      "split": "train",
+      "score": 69.35,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 262
+    },
+    {
+      "a": "بیمارستان",
+      "b": "پرستار",
+      "expected": true,
+      "split": "test",
+      "score": 80.57,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 252
+    },
+    {
+      "a": "قلم",
+      "b": "نوشتن",
+      "expected": true,
+      "split": "train",
+      "score": 70.55,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 228
+    },
+    {
+      "a": "لباس",
+      "b": "پیراهن",
+      "expected": true,
+      "split": "train",
+      "score": 89.9,
+      "reviewed": false,
+      "accepted": true
+    },
+    {
+      "a": "نانوا",
+      "b": "نان",
+      "expected": true,
+      "split": "train",
+      "score": 78.39,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 214
+    },
+    {
+      "a": "پرنده",
+      "b": "لانه",
+      "expected": true,
+      "split": "train",
+      "score": 62.23,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 317
+    },
+    {
+      "a": "خواب",
+      "b": "بیداری",
+      "expected": true,
+      "split": "test",
+      "score": 74.51,
+      "reviewed": true,
+      "accepted": true,
+      "durationMs": 270
+    },
+    {
+      "a": "پسته",
+      "b": "آسانسور",
+      "expected": false,
+      "split": "train",
+      "score": 68.03,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 261
+    },
+    {
+      "a": "کفش",
+      "b": "کهکشان",
+      "expected": false,
+      "split": "train",
+      "score": 69.45,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 242
+    },
+    {
+      "a": "درخت",
+      "b": "مالیات",
+      "expected": false,
+      "split": "train",
+      "score": 66.92,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 370
+    },
+    {
+      "a": "گربه",
+      "b": "پارلمان",
+      "expected": false,
+      "split": "train",
+      "score": 57.36,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 261
+    },
+    {
+      "a": "کتاب",
+      "b": "زلزله",
+      "expected": false,
+      "split": "test",
+      "score": 61.58,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 259
+    },
+    {
+      "a": "ماهی",
+      "b": "کامپیوتر",
+      "expected": false,
+      "split": "train",
+      "score": 70.69,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 242
+    },
+    {
+      "a": "مدرسه",
+      "b": "کهکشان",
+      "expected": false,
+      "split": "train",
+      "score": 63.24,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 219
+    },
+    {
+      "a": "باران",
+      "b": "سماور",
+      "expected": false,
+      "split": "train",
+      "score": 61.97,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 246
+    },
+    {
+      "a": "آتش",
+      "b": "انتخابات",
+      "expected": false,
+      "split": "train",
+      "score": 62.36,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 224
+    },
+    {
+      "a": "چای",
+      "b": "موتورسیکلت",
+      "expected": false,
+      "split": "test",
+      "score": 70.19,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 248
+    },
+    {
+      "a": "ماشین",
+      "b": "گندم",
+      "expected": false,
+      "split": "train",
+      "score": 68.88,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 1005
+    },
+    {
+      "a": "پرنده",
+      "b": "بانکداری",
+      "expected": false,
+      "split": "train",
+      "score": 60.62,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 203
+    },
+    {
+      "a": "خانه",
+      "b": "واکسیناسیون",
+      "expected": false,
+      "split": "train",
+      "score": 59.72,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 297
+    },
+    {
+      "a": "کلید",
+      "b": "خاطره",
+      "expected": false,
+      "split": "train",
+      "score": 58.42,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 261
+    },
+    {
+      "a": "نان",
+      "b": "قاره",
+      "expected": false,
+      "split": "test",
+      "score": 59.76,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 224
+    },
+    {
+      "a": "پزشک",
+      "b": "اقیانوس",
+      "expected": false,
+      "split": "train",
+      "score": 64.57,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 233
+    },
+    {
+      "a": "برف",
+      "b": "قرارداد",
+      "expected": false,
+      "split": "train",
+      "score": 62.25,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 208
+    },
+    {
+      "a": "خورشید",
+      "b": "مالیات",
+      "expected": false,
+      "split": "train",
+      "score": 63.17,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 225
+    },
+    {
+      "a": "ماه",
+      "b": "قاشق",
+      "expected": false,
+      "split": "train",
+      "score": 68.49,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 239
+    },
+    {
+      "a": "دوچرخه",
+      "b": "فرهنگ",
+      "expected": false,
+      "split": "test",
+      "score": 62.02,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 262
+    },
+    {
+      "a": "رود",
+      "b": "پزشکی",
+      "expected": false,
+      "split": "train",
+      "score": 54.35,
+      "reviewed": false,
+      "accepted": false
+    },
+    {
+      "a": "گل",
+      "b": "کارخانه",
+      "expected": false,
+      "split": "train",
+      "score": 70.25,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 248
+    },
+    {
+      "a": "چنگال",
+      "b": "انقلاب",
+      "expected": false,
+      "split": "train",
+      "score": 50.05,
+      "reviewed": false,
+      "accepted": false
+    },
+    {
+      "a": "مادر",
+      "b": "هواپیما",
+      "expected": false,
+      "split": "train",
+      "score": 67.36,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 213
+    },
+    {
+      "a": "انگشت",
+      "b": "نقشه",
+      "expected": false,
+      "split": "test",
+      "score": 62.46,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 256
+    },
+    {
+      "a": "ساعت",
+      "b": "باغبانی",
+      "expected": false,
+      "split": "train",
+      "score": 67.49,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 237
+    },
+    {
+      "a": "سیب",
+      "b": "دستورزبان",
+      "expected": false,
+      "split": "train",
+      "score": 60.01,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 250
+    },
+    {
+      "a": "تلفن",
+      "b": "کوهستان",
+      "expected": false,
+      "split": "train",
+      "score": 60.01,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 250
+    },
+    {
+      "a": "درد",
+      "b": "جغرافیا",
+      "expected": false,
+      "split": "train",
+      "score": 54.22,
+      "reviewed": false,
+      "accepted": false
+    },
+    {
+      "a": "خوشحالی",
+      "b": "پیچ",
+      "expected": false,
+      "split": "test",
+      "score": 61.37,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 249
+    },
+    {
+      "a": "خشم",
+      "b": "پسته",
+      "expected": false,
+      "split": "train",
+      "score": 55.19,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 241
+    },
+    {
+      "a": "مسیر",
+      "b": "پشه",
+      "expected": false,
+      "split": "train",
+      "score": 62.68,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 227
+    },
+    {
+      "a": "سریع",
+      "b": "کتابخانه",
+      "expected": false,
+      "split": "train",
+      "score": 60.89,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 252
+    },
+    {
+      "a": "زیبا",
+      "b": "یخچال",
+      "expected": false,
+      "split": "train",
+      "score": 66.79,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 227
+    },
+    {
+      "a": "دوست",
+      "b": "فاضلاب",
+      "expected": false,
+      "split": "test",
+      "score": 58.78,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 289
+    },
+    {
+      "a": "قله",
+      "b": "چای",
+      "expected": false,
+      "split": "train",
+      "score": 58.97,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 954
+    },
+    {
+      "a": "جنگل",
+      "b": "ریاضیات",
+      "expected": false,
+      "split": "train",
+      "score": 63.79,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 232
+    },
+    {
+      "a": "آهنگ",
+      "b": "گوجه",
+      "expected": false,
+      "split": "train",
+      "score": 71.07,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 222
+    },
+    {
+      "a": "پول",
+      "b": "پرواز",
+      "expected": false,
+      "split": "train",
+      "score": 66.91,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 239
+    },
+    {
+      "a": "قفل",
+      "b": "خربزه",
+      "expected": false,
+      "split": "test",
+      "score": 57.93,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 207
+    },
+    {
+      "a": "ابر",
+      "b": "ابرو",
+      "expected": false,
+      "split": "train",
+      "score": 69.84,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 236
+    },
+    {
+      "a": "باد",
+      "b": "بادام",
+      "expected": false,
+      "split": "train",
+      "score": 72.23,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 216
+    },
+    {
+      "a": "سر",
+      "b": "سرکه",
+      "expected": false,
+      "split": "train",
+      "score": 62.41,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 333
+    },
+    {
+      "a": "موش",
+      "b": "موشک",
+      "expected": false,
+      "split": "train",
+      "score": 71.37,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 289
+    },
+    {
+      "a": "تار",
+      "b": "تاریخ",
+      "expected": false,
+      "split": "test",
+      "score": 64.51,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 340
+    },
+    {
+      "a": "چشم",
+      "b": "چشمه",
+      "expected": false,
+      "split": "train",
+      "score": 79.07,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 212
+    },
+    {
+      "a": "پست",
+      "b": "پسته",
+      "expected": false,
+      "split": "train",
+      "score": 71.88,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 270
+    },
+    {
+      "a": "گوش",
+      "b": "گوجه",
+      "expected": false,
+      "split": "train",
+      "score": 68.75,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 232
+    },
+    {
+      "a": "سیر",
+      "b": "سیرک",
+      "expected": false,
+      "split": "train",
+      "score": 71.27,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 212
+    },
+    {
+      "a": "مار",
+      "b": "مارک",
+      "expected": false,
+      "split": "test",
+      "score": 69.61,
+      "reviewed": true,
+      "accepted": false,
+      "durationMs": 230
+    }
+  ]
+}

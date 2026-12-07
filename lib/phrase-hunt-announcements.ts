@@ -177,8 +177,10 @@ async function claimDelivery(now: Date): Promise<ClaimedDelivery | null> {
     WITH candidate AS (
       SELECT d."id", d."announcementId"
       FROM "PhraseHuntAnnouncementDelivery" d
-      WHERE (d."status" = 'PENDING' AND d."nextAttemptAt" <= ${now})
-         OR (d."status" = 'SENDING' AND d."leaseUntil" <= ${now})
+      JOIN "PhraseHuntAnnouncement" announcement ON announcement."id" = d."announcementId"
+      WHERE announcement."geoChallengeId" IS NULL
+        AND ((d."status" = 'PENDING' AND d."nextAttemptAt" <= ${now})
+         OR (d."status" = 'SENDING' AND d."leaseUntil" <= ${now}))
       ORDER BY d."nextAttemptAt" ASC, d."id" ASC
       FOR UPDATE SKIP LOCKED
       LIMIT 1
@@ -300,8 +302,6 @@ export async function runPhraseHuntAnnouncementWorker(signal: AbortSignal) {
       if (now.getTime() >= nextScheduleCheck) {
         ensuredThrough = await ensureChallengesThrough(now, config.enabledAt, ensuredThrough);
         await queueEndedPhraseHuntAnnouncements(config.enabledAt, now);
-        const { queueGeographyChallengeAnnouncements } = await import("./geography-challenge-announcements");
-        await queueGeographyChallengeAnnouncements(now);
         nextScheduleCheck = now.getTime() + pollMs;
       }
       if (await processPhraseHuntAnnouncementDelivery(now)) {

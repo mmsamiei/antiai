@@ -1,7 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { isCurrentPhraseChallenge, phraseChallengeTimes, phraseChallengeWindow, phraseWeekStart } from "./phrase-hunt-schedule";
 
-describe("Tehran twice-daily phrase challenge", () => {
+describe("Tehran phrase challenge schedule", () => {
+  it.each([
+    ["2026-11-01T18:29:59.999Z", "2026-11-01T06:30:00.000Z", "2026-11-01T18:30:00.000Z"],
+    ["2026-11-01T18:30:00.000Z", "2026-11-01T18:30:00.000Z", "2026-11-02T18:30:00.000Z"],
+    ["2026-11-02T06:30:00.000Z", "2026-11-01T18:30:00.000Z", "2026-11-02T18:30:00.000Z"],
+    ["2026-11-02T18:29:59.999Z", "2026-11-01T18:30:00.000Z", "2026-11-02T18:30:00.000Z"],
+    ["2026-11-02T18:30:00.000Z", "2026-11-02T18:30:00.000Z", "2026-11-03T18:30:00.000Z"],
+  ])("switches once daily at 22:00 Tehran for %s", (time, start, end) => {
+    const window = phraseChallengeWindow(new Date(time));
+    expect(window.id).toBe(start);
+    expect(window.endsAt.toISOString()).toBe(end);
+    expect(phraseChallengeTimes(start).endsAt.toISOString()).toBe(end);
+    expect(isCurrentPhraseChallenge("2026-11-02T06:30:00.000Z", new Date(time))).toBe(false);
+  });
   it.each([
     ["2026-10-16T08:29:59.999Z", "2026-10-15T20:30:00.000Z", "2026-10-16T08:30:00.000Z"],
     ["2026-10-16T08:30:00Z", "2026-10-16T08:30:00.000Z", "2026-10-16T20:30:00.000Z"],
@@ -25,7 +38,7 @@ describe("Tehran twice-daily phrase challenge", () => {
     ["2026-10-19T06:29:59.999Z", "2026-10-18T19:30:00.000Z", "2026-10-19T06:30:00.000Z"],
     ["2026-10-19T06:30:00Z", "2026-10-19T06:30:00.000Z", "2026-10-19T18:30:00.000Z"],
     ["2026-11-01T01:00:00Z", "2026-10-31T18:30:00.000Z", "2026-11-01T06:30:00.000Z"],
-    ["2027-01-01T01:00:00Z", "2026-12-31T18:30:00.000Z", "2027-01-01T06:30:00.000Z"],
+    ["2027-01-01T01:00:00Z", "2026-12-31T18:30:00.000Z", "2027-01-01T18:30:00.000Z"],
   ])("uses the transition and Tehran 10:00/22:00 boundaries for %s", (time, start, end) => {
     const window = phraseChallengeWindow(new Date(time));
     expect(window.id).toBe(start);

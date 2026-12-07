@@ -1,0 +1,437 @@
+{
+  "judgeModel": "openai/gpt-4.1",
+  "createdAt": "2026-11-01T22:05:16.050Z",
+  "note": "Exploratory comparison on reviewed examples; annotations were not independent.",
+  "sensitivity": 1,
+  "specificity": 0.85,
+  "balancedAccuracy": 0.925,
+  "reviewed": 37,
+  "errors": [
+    {
+      "a": "لب",
+      "b": "لبه",
+      "expected": false,
+      "score": 74.72,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1086,
+      "reason": "هم‌دسته (هر دو به معنای کناره یا حاشیه چیزی هستند، اما یکی برای دهان و دیگری برای اشیا به کار می‌رود.)"
+    },
+    {
+      "a": "تیر",
+      "b": "تیرگی",
+      "expected": false,
+      "score": 64.3,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1404,
+      "reason": "تیرگی از تیر مشتق شده و به معنای حالت تیره بودن است؛ رابطه ماده و محصول (اسم مصدر از صفت)."
+    },
+    {
+      "a": "نعل",
+      "b": "نعلبکی",
+      "expected": false,
+      "score": 62.51,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1742,
+      "reason": "جزء و کل (نعل در نعلبکی به معنای شکل نعل است، اما نعلبکی ظرفی است که به دلیل شباهت شکل به نعل این نام را گرفته است.)"
+    }
+  ],
+  "rows": [
+    {
+      "a": "راننده",
+      "b": "فرمان",
+      "expected": true,
+      "score": 60.57,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1553,
+      "reason": "راننده کسی است که با استفاده از فرمان، وسیله نقلیه را هدایت می‌کند؛ رابطه ابزار و کاربر وجود دارد."
+    },
+    {
+      "a": "آهنگر",
+      "b": "آهن",
+      "expected": true,
+      "score": 76.47,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1391,
+      "reason": "ماده و شغل مرتبط با آن (آهن ماده است و آهنگر کسی است که با آن کار می‌کند)"
+    },
+    {
+      "a": "باغبان",
+      "b": "گلخانه",
+      "expected": true,
+      "score": 73.85,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1553,
+      "reason": "باغبان کسی است که ممکن است در گلخانه کار کند یا از آن مراقبت کند، اما یکی شخص است و دیگری مکان؛ رابطه کاربردی و طبیعی بین آن‌ها وجود دارد."
+    },
+    {
+      "a": "خیاط",
+      "b": "سوزن",
+      "expected": true,
+      "score": 63.26,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1388,
+      "reason": "ابزار و کاربر (خیاط از سوزن استفاده می‌کند)"
+    },
+    {
+      "a": "نقاش",
+      "b": "قلم‌مو",
+      "expected": true,
+      "score": 64.49,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1139,
+      "reason": "ابزار و کاربر (قلم‌مو ابزار نقاش است)"
+    },
+    {
+      "a": "نجار",
+      "b": "الوار",
+      "expected": true,
+      "score": 66.1,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1160,
+      "reason": "نجار کسی است که با الوار کار می‌کند (ماده و محصول/شغل و ابزار کار)."
+    },
+    {
+      "a": "آهنربا",
+      "b": "فلز",
+      "expected": true,
+      "score": 68.03,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1945,
+      "reason": "آهنربا معمولاً از فلز ساخته می‌شود و فلزات خاصی مانند آهن توسط آهنربا جذب می‌شوند. رابطه جزء و کل (آهنربا معمولاً شامل فلز است) و هم‌دسته (هر دو به حوزه فیزیک و مواد مربوط‌اند)."
+    },
+    {
+      "a": "دماغ",
+      "b": "بینی",
+      "expected": true,
+      "score": 68.7,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 2534,
+      "reason": "هم‌معنی"
+    },
+    {
+      "a": "گلو",
+      "b": "گردن",
+      "expected": true,
+      "score": 77.73,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 2101,
+      "reason": "جزء و کل (گلو بخشی از گردن است)"
+    },
+    {
+      "a": "شتر",
+      "b": "کوهان",
+      "expected": true,
+      "score": 64.1,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1200,
+      "reason": "جزء و کل (کوهان بخشی از بدن شتر است)"
+    },
+    {
+      "a": "قایقران",
+      "b": "پارو",
+      "expected": true,
+      "score": 69.89,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1300,
+      "reason": "جزء و کل (پارو ابزاری است که قایقران برای حرکت دادن قایق استفاده می‌کند.)"
+    },
+    {
+      "a": "خون",
+      "b": "رگ",
+      "expected": true,
+      "score": 68.98,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1115,
+      "reason": "جزء و کل (رگ محل عبور خون است)"
+    },
+    {
+      "a": "پروانه",
+      "b": "پیله",
+      "expected": true,
+      "score": 71.11,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1539,
+      "reason": "ماده و محصول (پیله محل رشد و تبدیل به پروانه است)"
+    },
+    {
+      "a": "برقکار",
+      "b": "سیم",
+      "expected": true,
+      "score": 72.98,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1966,
+      "reason": "جزء و کل (سیم یکی از ابزارهای مورد استفاده برقکار است)"
+    },
+    {
+      "a": "شاعر",
+      "b": "شعر",
+      "expected": true,
+      "score": 86.19,
+      "route": "ACCEPT",
+      "accepted": true
+    },
+    {
+      "a": "کادو",
+      "b": "هدیه",
+      "expected": true,
+      "score": 91.81,
+      "route": "ACCEPT",
+      "accepted": true
+    },
+    {
+      "a": "اردک",
+      "b": "غاز",
+      "expected": true,
+      "score": 55.66,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1216,
+      "reason": "هم‌دسته (هر دو پرنده آبزی هستند)"
+    },
+    {
+      "a": "تخم‌مرغ",
+      "b": "جوجه",
+      "expected": true,
+      "score": 73.13,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1625,
+      "reason": "ماده و محصول (تخم‌مرغ ماده‌ای است که جوجه از آن به وجود می‌آید)"
+    },
+    {
+      "a": "سفره",
+      "b": "رومیزی",
+      "expected": true,
+      "score": 64.54,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 2544,
+      "reason": "هم‌دسته (هر دو نوعی پارچه برای پهن کردن هنگام غذا خوردن یا پذیرایی هستند)"
+    },
+    {
+      "a": "کوزه‌گر",
+      "b": "سفالگری",
+      "expected": true,
+      "score": 81.12,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1315,
+      "reason": "سفالگری یک حرفه یا هنر است و کوزه‌گر کسی است که این حرفه را انجام می‌دهد (رابطهٔ حرفه و شاغل)."
+    },
+    {
+      "a": "ناودان",
+      "b": "فضاپیما",
+      "expected": false,
+      "score": 58.42,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1197,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند؛ نه هم‌معنی، نه هم‌دسته، نه جزء و کل، نه ماده و محصول."
+    },
+    {
+      "a": "زرافه",
+      "b": "کمانچه",
+      "expected": false,
+      "score": 61.05,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1092,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند."
+    },
+    {
+      "a": "تمساح",
+      "b": "معادله",
+      "expected": false,
+      "score": 63.71,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1143,
+      "reason": "هیچ رابطه معنایی یا طبیعی ندارند."
+    },
+    {
+      "a": "آفتابه",
+      "b": "تلگراف",
+      "expected": false,
+      "score": 55.5,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1201,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند."
+    },
+    {
+      "a": "سالاد",
+      "b": "زمین‌شناسی",
+      "expected": false,
+      "score": 57.92,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1081,
+      "reason": "هیچ رابطه معنایی یا طبیعی ندارند."
+    },
+    {
+      "a": "برگ",
+      "b": "برگشت",
+      "expected": false,
+      "score": 67.47,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1377,
+      "reason": "برگ و برگشت هم‌معنی یا هم‌دسته نیستند، برگ جزء واژه برگشت نیست و رابطه ماده و محصول هم ندارند. تنها شباهت ظاهری در حروف دارند."
+    },
+    {
+      "a": "تاج",
+      "b": "تاجیک",
+      "expected": false,
+      "score": 65.33,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1290,
+      "reason": "تاجیک از نظر ریشه به واژه تاج مرتبط است اما در معنای رایج، تاجیک نام یک قوم است و تاج شیء یا نماد سلطنت است. رابطه معنایی مستقیم و طبیعی ندارند."
+    },
+    {
+      "a": "لب",
+      "b": "لبه",
+      "expected": false,
+      "score": 74.72,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1086,
+      "reason": "هم‌دسته (هر دو به معنای کناره یا حاشیه چیزی هستند، اما یکی برای دهان و دیگری برای اشیا به کار می‌رود.)"
+    },
+    {
+      "a": "سفیر",
+      "b": "سفیدی",
+      "expected": false,
+      "score": 55.38,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1105,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند؛ فقط شباهت ظاهری در حروف دارند."
+    },
+    {
+      "a": "دار",
+      "b": "دارو",
+      "expected": false,
+      "score": 79.4,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1224,
+      "reason": "دار (درخت) می‌تواند منبع تهیه دارو باشد (ماده و محصول)؛ اما در معنای رایج، این دو واژه رابطه مستقیم و طبیعی ندارند."
+    },
+    {
+      "a": "میز",
+      "b": "میزان",
+      "expected": false,
+      "score": 65.46,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1344,
+      "reason": "شباهت ظاهری در حروف و تلفظ، اما معنای مستقل و متفاوت؛ رابطه معنایی مشخص ندارند."
+    },
+    {
+      "a": "ترس",
+      "b": "ترسیم",
+      "expected": false,
+      "score": 62.79,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 2152,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند؛ یکی احساس است و دیگری عمل کشیدن تصویر."
+    },
+    {
+      "a": "خاله",
+      "b": "خال",
+      "expected": false,
+      "score": 84.06,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 997,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند."
+    },
+    {
+      "a": "تیر",
+      "b": "تیرگی",
+      "expected": false,
+      "score": 64.3,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1404,
+      "reason": "تیرگی از تیر مشتق شده و به معنای حالت تیره بودن است؛ رابطه ماده و محصول (اسم مصدر از صفت)."
+    },
+    {
+      "a": "یاد",
+      "b": "یارانه",
+      "expected": false,
+      "score": 62.33,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1292,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند."
+    },
+    {
+      "a": "پرده",
+      "b": "پردیس",
+      "expected": false,
+      "score": 63.55,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1153,
+      "reason": "این دو واژه هم‌معنی، هم‌دسته، جزء و کل، یا ماده و محصول نیستند و رابطه مشخص و طبیعی ندارند."
+    },
+    {
+      "a": "دیگ",
+      "b": "دیگر",
+      "expected": false,
+      "score": 71.42,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1384,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند؛ فقط شباهت ظاهری در حروف دارند."
+    },
+    {
+      "a": "زر",
+      "b": "زرشک",
+      "expected": false,
+      "score": 51.52,
+      "route": "REJECT",
+      "accepted": false
+    },
+    {
+      "a": "نعل",
+      "b": "نعلبکی",
+      "expected": false,
+      "score": 62.51,
+      "route": "REVIEW",
+      "accepted": true,
+      "durationMs": 1742,
+      "reason": "جزء و کل (نعل در نعلبکی به معنای شکل نعل است، اما نعلبکی ظرفی است که به دلیل شباهت شکل به نعل این نام را گرفته است.)"
+    },
+    {
+      "a": "خود",
+      "b": "خودرو",
+      "expected": false,
+      "score": 72.26,
+      "route": "REVIEW",
+      "accepted": false,
+      "durationMs": 1158,
+      "reason": "جزء و کل (واژه 'خود' بخشی از واژه 'خودرو' است اما معنای مستقل ندارد)"
+    }
+  ]
+}

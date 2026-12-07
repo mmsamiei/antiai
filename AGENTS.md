@@ -127,7 +127,7 @@ patterns.
 - Previously submitted items cannot be counted twice in one game.
 - Starting a game resumes the current active session before creating another.
   PHRASE_HUNT instead returns the single session for the current shared Tehran
-  10:00/22:00 Tehran challenge, including a completed session; never reroll it.
+  22:00 Tehran daily challenge (since 2026-11-01), including a completed session; never reroll it.
 - Personal targets avoid a user's previously seen targets until the pool is
   exhausted. Shared PHRASE_HUNT targets instead avoid recently used challenge
   targets globally. Its leaderboard sums one maximum per challenge and includes

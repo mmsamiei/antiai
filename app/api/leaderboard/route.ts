@@ -33,6 +33,9 @@ export async function GET(request: Request) {
   const period = requestedPeriod === "all" ? "all" : requestedPeriod === "challenge" ? "challenge" : "week";
   const mode = params.get("mode") === "skill" ? "skill" : "effort";
   const requestedType = params.get("type");
+  if (params.get("board") === "competitive" && requestedType === "BRIDGE") {
+    return NextResponse.json(await competitiveLeaderboard(userId, "BRIDGE"), { headers: { "Cache-Control": "no-store" } });
+  }
   const type = requestedType === "ALL" || !requestedType ? null : parseLeaderboardGameType(requestedType);
   if (requestedType && requestedType !== "ALL" && !type) return NextResponse.json({ error: "Invalid game type" }, { status: 400 });
   if (params.get("board") === "competitive") {

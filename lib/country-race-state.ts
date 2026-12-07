@@ -51,5 +51,10 @@ export async function advanceCountryRace(tx: Prisma.TransactionClient, initial: 
   return tx.countryRace.update({ where: { id: room.id }, data: { status: "ENDED", endedAt: now, winnerUserId: winner, endReason: timedOut ? "TIMEOUT" : "DISCONNECTED" } });
 }
 export async function countryRaceBusy(tx: Prisma.TransactionClient, ids: string[]) {
-  return tx.countryRace.count({ where: { status: { in: ["WAITING", "ACTIVE"] }, OR: [{ playerOneId: { in: ids } }, { playerTwoId: { in: ids } }] } });
+  const participants = { OR: [{ playerOneId: { in: ids } }, { playerTwoId: { in: ids } }] };
+  const [races, bridges] = await Promise.all([
+    tx.countryRace.count({ where: { status: { in: ["WAITING", "ACTIVE"] }, ...participants } }),
+    tx.bridgeGame.count({ where: { mode: "RACE", status: { in: ["WAITING", "SELECTING", "ACTIVE"] }, ...participants } }),
+  ]);
+  return races + bridges;
 }

@@ -1,0 +1,86 @@
+{
+  "model": "openai/gpt-4.1",
+  "note": "Exploratory sample: pairs already examined. Not a validation set.",
+  "rows": [
+    {
+      "a": "پا",
+      "b": "دست",
+      "expected": true,
+      "accepted": true,
+      "reason": "هم‌دسته (هر دو اندام حرکتی بدن هستند)",
+      "durationMs": 1944
+    },
+    {
+      "a": "انگشت",
+      "b": "انگشتر",
+      "expected": true,
+      "accepted": true,
+      "reason": "جزء و کل (انگشتر وسیله‌ای است که روی انگشت قرار می‌گیرد)",
+      "durationMs": 2059
+    },
+    {
+      "a": "نان",
+      "b": "گندم",
+      "expected": true,
+      "accepted": true,
+      "reason": "ماده و محصول (گندم ماده اولیه نان است)",
+      "durationMs": 2186
+    },
+    {
+      "a": "قفل",
+      "b": "کلید",
+      "expected": true,
+      "accepted": true,
+      "reason": "ماده و محصول (کلید برای باز کردن قفل ساخته شده است)، جزء و کل (کلید و قفل معمولاً با هم استفاده می‌شوند)",
+      "durationMs": 1856
+    },
+    {
+      "a": "نجار",
+      "b": "الوار",
+      "expected": true,
+      "accepted": true,
+      "reason": "نجار کسی است که با الوار کار می‌کند (ماده و محصول/شغل و ابزار کار).",
+      "durationMs": 1346
+    },
+    {
+      "a": "سنگ",
+      "b": "سنگر",
+      "expected": false,
+      "accepted": true,
+      "reason": "سنگر از سنگ ساخته می‌شود (ماده و محصول)",
+      "durationMs": 1346
+    },
+    {
+      "a": "سرب",
+      "b": "سرباز",
+      "expected": false,
+      "accepted": false,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند؛ سرب بخشی از واژه سرباز است اما معنای آن‌ها مستقل است.",
+      "durationMs": 1156
+    },
+    {
+      "a": "نعل",
+      "b": "نعلبکی",
+      "expected": false,
+      "accepted": false,
+      "reason": "جزء و کل (نعل در ساختار واژه نعلبکی به کار رفته اما معنای آن متفاوت است؛ نعلبکی به معنای ظرف کوچک است و نعل به معنای قطعه فلزی برای سم اسب)",
+      "durationMs": 1475
+    },
+    {
+      "a": "قند",
+      "b": "قنداق",
+      "expected": false,
+      "accepted": false,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند؛ نه هم‌معنی، نه هم‌دسته، نه جزء و کل، نه ماده و محصول.",
+      "durationMs": 1188
+    },
+    {
+      "a": "خار",
+      "b": "خارج",
+      "expected": false,
+      "accepted": false,
+      "reason": "هیچ رابطه معنایی مشخصی ندارند؛ نه هم‌معنی، نه هم‌دسته، نه جزء و کل، نه ماده و محصول.",
+      "durationMs": 1335
+    }
+  ]
+}

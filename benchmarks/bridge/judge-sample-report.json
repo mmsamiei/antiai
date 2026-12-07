@@ -1,0 +1,67 @@
+{
+  "model": "typesafe/jev-1.13",
+  "createdAt": "2026-11-01T21:53:53.202Z",
+  "note": "Exploratory small sample; not used by the game. Labels are the benchmark author’s and require independent review.",
+  "rows": [
+    {
+      "a": "نان",
+      "b": "گندم",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "a": "قفل",
+      "b": "کلید",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "a": "جوراب",
+      "b": "مچ",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "a": "خودکار",
+      "b": "جوهر",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "a": "پاییز",
+      "b": "خزان",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "a": "سنگ",
+      "b": "سنگر",
+      "expected": false,
+      "accepted": true
+    },
+    {
+      "a": "سرب",
+      "b": "سرباز",
+      "expected": false,
+      "accepted": true
+    },
+    {
+      "a": "دانه",
+      "b": "دانش",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "a": "قند",
+      "b": "قنداق",
+      "expected": false,
+      "accepted": true
+    },
+    {
+      "a": "خار",
+      "b": "خارج",
+      "expected": false,
+      "accepted": false
+    }
+  ]
+}

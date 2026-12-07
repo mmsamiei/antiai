@@ -8,6 +8,7 @@ datasource db {
 }
 
 enum GameType {
+  BRIDGE
   ANIMAL
   IRAN_CITY
   COUNTRY
@@ -53,6 +54,8 @@ enum LetterDuelSubmissionStatus {
 }
 
 model User {
+  bridgeGamesAsOne BridgeGame[] @relation("BridgeOne")
+  bridgeGamesAsTwo BridgeGame[] @relation("BridgeTwo")
   announcementsEnabled Boolean @default(false)
   feedback Feedback[]
   competitiveRatings CompetitiveRating[]
@@ -637,6 +640,8 @@ model DuelInvite {
   gameKind String @default("LETTER_DUEL")
   countryRaceId String? @unique
   countryRace CountryRace? @relation(fields: [countryRaceId], references: [id])
+  bridgeGameId String? @unique
+  bridgeGame BridgeGame? @relation(fields: [bridgeGameId], references: [id])
   senderId String
   recipientId String
   status String @default("PENDING")
@@ -688,6 +693,64 @@ model GeoChallengeNotificationConfig {
   gameType String @id
   enabledAt DateTime @default(now())
   lastQueuedStart DateTime?
+}
+
+// Separate from GameSession: bridge chains are mutable and may be competitive.
+model BridgeGame {
+  id                String   @id @default(cuid())
+  mode              String
+  status            String   @default("WAITING")
+  playerOneId       String
+  playerTwoId       String?
+  playerOne         User @relation("BridgeOne", fields: [playerOneId], references: [id], onDelete: Cascade)
+  playerTwo         User? @relation("BridgeTwo", fields: [playerTwoId], references: [id], onDelete: Cascade)
+  playerOneWord     String?
+  playerTwoWord     String?
+  playerOneChain    Json     @default("[]")
+  playerTwoChain    Json     @default("[]")
+  threshold         Float
+  model             String
+  modelVersion      Int      @default(1)
+  judgeModel        String
+  judgeVersion      Int      @default(1)
+  stateVersion      Int      @default(0)
+  playerOneVersion  Int      @default(0)
+  playerTwoVersion  Int      @default(0)
+  selectionDeadline DateTime?
+  startedAt         DateTime?
+  deadline          DateTime?
+  endedAt           DateTime?
+  winnerUserId      String?
+  endReason         String?
+  playerOneHeartbeat DateTime @default(now())
+  playerTwoHeartbeat DateTime @default(now())
+  createdAt         DateTime @default(now())
+  invite            DuelInvite?
+
+  @@index([playerOneId, status])
+  @@index([playerTwoId, status])
+}
+
+model BridgeEmbedding {
+  word       String
+  model      String
+  dimensions Int
+  version    Int
+  vector     Json
+  createdAt  DateTime @default(now())
+
+  @@id([word, model, dimensions, version])
+}
+
+model BridgeEdgeJudgment {
+  firstWord  String
+  secondWord String
+  model      String
+  version    Int
+  accepted   Boolean
+  createdAt  DateTime @default(now())
+
+  @@id([firstWord, secondWord, model, version])
 }
 
 model CodeLoginRequest {

@@ -24,6 +24,14 @@ describe("letter duel rules", () => {
       expect(external).not.toHaveBeenCalled();
     } finally { cached.mockRestore(); external.mockRestore(); }
   });
+  it("does not cache malformed word-judge replies as rejections", async () => {
+    const read = vi.spyOn(prisma.letterDuelWordJudgment, "findUnique").mockResolvedValue(null);
+    const write = vi.spyOn(prisma.letterDuelWordJudgment, "upsert");
+    const external = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, json: async () => ({ answers: {} }) } as Response);
+    vi.stubEnv("JEV_API_KEY", "test-key");
+    try { await expect(judgeWord("تستواژهنادر")).rejects.toThrow("JEV_UNAVAILABLE"); expect(write).not.toHaveBeenCalled(); }
+    finally { read.mockRestore(); write.mockRestore(); external.mockRestore(); vi.unstubAllEnvs(); }
+  });
   it("preserves valid uncommon words, compounds and proper names", () => {
     for (const word of ["غژغژ", "محظوظ", "رضانژاد", "گذرواژه", "چندضلعی"]) expect(isLocalDuelWord(word)).toBe(true);
   });

@@ -5,9 +5,9 @@ import { avatarImageUrl } from "@/lib/avatar-url";
 import { sessionRequest } from "@/lib/client-session";
 
 export type Player = { id: string; firstName: string | null; lastName: string | null; username: string | null; photoUrl: string | null; online?: boolean; acceptsGameInvites?: boolean };
-export type InviteGame = "LETTER_DUEL" | "COUNTRY_RACE" | "CITY_RACE" | "ANIMAL_RACE";
-export const inviteGameName = (kind?: string) => kind === "ANIMAL_RACE" ? "حیوان‌جوی رقابتی" : kind === "CITY_RACE" ? "شهرجوی سرعتی" : kind === "COUNTRY_RACE" ? "کشورجوی سرعتی" : "دوحرف";
-export type Invitation = { gameKind: InviteGame; countryRaceId: string | null; countryRace: { status: string } | null; id: string; senderId: string; recipientId: string; sender: Player; recipient: Player; status: string; reason: string | null; expiresAt: string; startDeadline: string | null; connectionId: string | null; connection: { status: string } | null };
+export type InviteGame = "LETTER_DUEL" | "COUNTRY_RACE" | "CITY_RACE" | "ANIMAL_RACE" | "BRIDGE_RACE";
+export const inviteGameName = (kind?: string) => kind === "BRIDGE_RACE" ? "پل‌جو" : kind === "ANIMAL_RACE" ? "حیوان‌جوی رقابتی" : kind === "CITY_RACE" ? "شهرجوی سرعتی" : kind === "COUNTRY_RACE" ? "کشورجوی سرعتی" : "دوحرف";
+export type Invitation = { bridgeGameId: string | null; bridgeGame: { status: string } | null; gameKind: InviteGame; countryRaceId: string | null; countryRace: { status: string } | null; id: string; senderId: string; recipientId: string; sender: Player; recipient: Player; status: string; reason: string | null; expiresAt: string; startDeadline: string | null; connectionId: string | null; connection: { status: string } | null };
 export type InvitationState = { invites: Invitation[]; acceptsGameInvites: boolean; serverNow: string };
 export const playerName = (p: Player) => [p.firstName, p.lastName].filter(Boolean).join(" ") || p.username || "بازیکن";
 export function PlayerAvatar({ player, online = false }: { player: Player; online?: boolean }) {

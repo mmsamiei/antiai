@@ -1,5 +1,6 @@
 export const PHRASE_CHALLENGE_TIME_ZONE = "Asia/Tehran";
 const twelveHours = 12 * 60 * 60 * 1000;
+const dailyScheduleStarts = Date.parse("2026-11-01T18:30:00.000Z");
 // One-time delay requested for 2026-10-18 only. Resume 10:00/22:00 tomorrow.
 const delayedDayStart = Date.parse("2026-10-18T06:30:00.000Z");
 const delayedNightStart = Date.parse(process.env.PHRASE_HUNT_OCT18_NIGHT_START || "2026-10-18T19:30:00.000Z");
@@ -24,6 +25,7 @@ function tehranClock(now: Date) {
 }
 
 function challengeEnd(startsAt: Date) {
+  if (startsAt.getTime() >= dailyScheduleStarts) return new Date(startsAt.getTime() + 2 * twelveHours);
   if (startsAt.getTime() === delayedOct20DayStart) return new Date(delayedOct20NightStart);
   if (startsAt.getTime() === delayedOct20NightStart) return new Date(oct20ScheduleResumes);
   if (startsAt.getTime() === delayedDayStart) return new Date(delayedNightStart);
@@ -33,6 +35,11 @@ function challengeEnd(startsAt: Date) {
 }
 
 function calculatePhraseChallengeWindow(now: Date) {
+  if (now.getTime() >= dailyScheduleStarts) {
+    const { parts, offset } = tehranClock(now);
+    const startsAt = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour >= 22 ? 22 : -2) - offset);
+    return { id: startsAt.toISOString(), startsAt, endsAt: challengeEnd(startsAt) };
+  }
   if (now.getTime() >= delayedOct20DayStart && now.getTime() < oct20ScheduleResumes) {
     const startsAt = new Date(now.getTime() < delayedOct20NightStart ? delayedOct20DayStart : delayedOct20NightStart);
     return { id: startsAt.toISOString(), startsAt, endsAt: challengeEnd(startsAt) };

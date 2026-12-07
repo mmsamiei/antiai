@@ -60,7 +60,7 @@ while (true) {
         const preferences = await prisma.user.findUnique({ where: { id: String(message.chat.id) }, select: { announcementsEnabled: true } });
         await call("sendMessage", {
           chat_id: message.chat.id,
-          text: isPhraseHunt ? "🎯 *به معناجو خوش آمدی!*\n\nعبارت پنهان را حدس بزن؛ هر حدس یک امتیاز نزدیکی معنایی می‌گیرد و کمکت می‌کند به جواب نزدیک‌تر شوی.\n\n🌅 هر روز ساعت ۱۰ صبح و ۱۰ شب به وقت تهران، یک چالش تازه داریم.\n\n👇 برای ورود به چالش فعلی، روی معناجو بزن." : inviteToken ? "🎮 *دعوت به بازی دوحرف*\n\nدوستت منتظر است؛ روی دکمه بزن و وارد اتاق شو." : "🧠 *Anti AI Games*\n\nبازی‌هایی برای مغزی که هنوز خودش فکر می‌کند.",
+          text: isPhraseHunt ? "🎯 *به معناجو خوش آمدی!*\n\nعبارت پنهان را حدس بزن؛ هر حدس یک امتیاز نزدیکی معنایی می‌گیرد و کمکت می‌کند به جواب نزدیک‌تر شوی.\n\n🌅 هر روز ساعت ۱۰ شب به وقت تهران، یک چالش تازه داریم.\n\n👇 برای ورود به چالش فعلی، روی معناجو بزن." : inviteToken ? "🎮 *دعوت به بازی دوحرف*\n\nدوستت منتظر است؛ روی دکمه بزن و وارد اتاق شو." : "🧠 *Anti AI Games*\n\nبازی‌هایی برای مغزی که هنوز خودش فکر می‌کند.",
           parse_mode: "Markdown",
           reply_markup: { inline_keyboard: [[{ text: isPhraseHunt ? "🎯 معناجو" : inviteToken ? "🔤 ورود به اتاق دوحرف" : "🎮 شروع بازی", web_app: { url: destination } }], ...announcementKeyboard(preferences?.announcementsEnabled === true).inline_keyboard] }
         });

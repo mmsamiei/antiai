@@ -1,5 +1,27 @@
 /** Manually calibrated, challenge-specific examples shown to JEV as score anchors. */
 export const phraseHuntAnchors: Record<string, { guess: string; score_out_of_100: number }[]> = {
+  "2026-10-30T18:30:00.000Z": [
+    { guess: "چتر باران", score_out_of_100: 95 },
+    { guess: "چتر دستی", score_out_of_100: 95 },
+    { guess: "چتر تاشو", score_out_of_100: 93 },
+    { guess: "umbrella", score_out_of_100: 95 },
+    { guess: "چتر آفتابی", score_out_of_100: 85 },
+    { guess: "سایه‌بان", score_out_of_100: 78 },
+    { guess: "بارانی", score_out_of_100: 65 },
+    { guess: "باران", score_out_of_100: 60 },
+    { guess: "بارندگی", score_out_of_100: 60 },
+    { guess: "رگبار", score_out_of_100: 55 },
+    { guess: "نم‌نم باران", score_out_of_100: 55 },
+    { guess: "سایه", score_out_of_100: 50 },
+    { guess: "سرپناه", score_out_of_100: 50 },
+    { guess: "خیس", score_out_of_100: 45 },
+    { guess: "آفتاب", score_out_of_100: 45 },
+    { guess: "چتر نجات", score_out_of_100: 25 },
+    { guess: "چتر نجات نظامی", score_out_of_100: 25 },
+    { guess: "چتربازی", score_out_of_100: 20 },
+    { guess: "چتر دریایی", score_out_of_100: 10 },
+    { guess: "دسته چتر", score_out_of_100: 60 },
+  ],
   "2026-10-24T18:30:00.000Z": [
     { guess: "هوش مصنوعی", score_out_of_100: 100 },
     { guess: "هوش ماشینی", score_out_of_100: 97 },

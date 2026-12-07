@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import { prisma } from "../lib/prisma";
+import { actBridge, chooseBridgeWord, readBridgeGame, stepBridge } from "../lib/bridge-game";
+import { BRIDGE_DIMENSIONS, BRIDGE_MODEL, BRIDGE_MODEL_VERSION, BRIDGE_JUDGE_MODEL, BRIDGE_JUDGE_VERSION } from "../lib/bridge-core";
+
+if (!new URL(process.env.DATABASE_URL || "").pathname.includes("test")) throw new Error("A disposable test database is required");
+const one = `bridge-test-a-${Date.now()}`, two = `bridge-test-b-${Date.now()}`;
+const vector = (a: number, b: number) => [a, b, ...Array(BRIDGE_DIMENSIONS - 2).fill(0)];
+async function main() {
+  await prisma.user.createMany({ data: [{ id: one, firstName: "الف" }, { id: two, firstName: "ب" }] });
+  for (const [word, a, b] of [["پسته", 1, 0], ["کفش", 0, 1], ["بادام", .8, .6], ["قاشق", -1, 0]] as const) {
+    await prisma.bridgeEmbedding.upsert({ where: { word_model_dimensions_version: { word, model: BRIDGE_MODEL, dimensions: BRIDGE_DIMENSIONS, version: BRIDGE_MODEL_VERSION } }, create: { word, model: BRIDGE_MODEL, dimensions: BRIDGE_DIMENSIONS, version: BRIDGE_MODEL_VERSION, vector: vector(a, b) }, update: {} });
+    await prisma.letterDuelWordJudgment.upsert({ where: { word }, create: { word, accepted: true }, update: { accepted: true } });
+  }
+  const room = await prisma.bridgeGame.create({ data: { mode: "RACE", status: "SELECTING", playerOneId: one, playerTwoId: two, selectionDeadline: new Date(Date.now() + 15_000), threshold: 50, model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } });
+  const chosen = await chooseBridgeWord(one, room.id, "پسته");
+  assert.equal(chosen.ownWord, "پسته");
+  const opponentView = await readBridgeGame(two, room.id);
+  assert.equal(opponentView.opponentWord, null);
+  assert.equal(opponentView.opponentSelected, true);
+  await assert.rejects(() => readBridgeGame("stranger", room.id));
+  const same = await chooseBridgeWord(two, room.id, "پسته");
+  assert.equal(same.selectionNotice?.includes("یکسان"), true);
+  assert.equal(same.ownWord, null); assert.equal(same.opponentWord, null);
+  await chooseBridgeWord(one, room.id, "پسته");
+  let state = await chooseBridgeWord(two, room.id, "کفش");
+  assert.equal(state.status, "ACTIVE");
+  assert.equal(state.opponentWord, "پسته");
+  state = await readBridgeGame(one, room.id);
+  assert.equal(state.chain[0].targetScore, 0);
+  await assert.rejects(() => stepBridge(one, room.id, "قاشق", state.version));
+  state = await stepBridge(one, room.id, "بادام", state.version);
+  assert.equal(state.chain.at(-1)?.targetScore, 60);
+  await assert.rejects(() => stepBridge(one, room.id, "بادام", state.version));
+  const oldVersion = state.version;
+  state = await actBridge(one, room.id, "undo", state.version);
+  assert.equal(state.chain.length, 1);
+  await assert.rejects(() => stepBridge(one, room.id, "بادام", oldVersion));
+  state = await stepBridge(one, room.id, "بادام", state.version);
+  state = await stepBridge(one, room.id, "کفش", state.version);
+  assert.equal(state.status, "ENDED");
+  assert.equal(state.winnerUserId, one);
+  assert.equal(await prisma.competitiveResult.count({ where: { matchKey: `bridge:${room.id}` } }), 1);
+  await readBridgeGame(one, room.id);
+  assert.equal(await prisma.competitiveResult.count({ where: { matchKey: `bridge:${room.id}` } }), 1);
+  const now = new Date();
+  const timeout = await prisma.bridgeGame.create({ data: { mode: "RACE", status: "ACTIVE", playerOneId: one, playerTwoId: two, playerOneWord: "پسته", playerTwoWord: "کفش", playerOneChain: [{ word: "پسته", targetScore: 0, edgeScore: null }, { word: "بادام", targetScore: 60, edgeScore: 80 }], playerTwoChain: [{ word: "کفش", targetScore: 0, edgeScore: null }], startedAt: new Date(+now - 151_000), deadline: new Date(+now - 1000), threshold: 50, model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } });
+  const ended = await readBridgeGame(one, timeout.id);
+  assert.equal(ended.status, "ENDED"); assert.equal(ended.winnerUserId, one); assert.equal(ended.endReason, "TIMEOUT");
+  const selection = await prisma.bridgeGame.create({ data: { mode: "RACE", status: "SELECTING", playerOneId: one, playerTwoId: two, playerOneWord: "پسته", selectionDeadline: new Date(+now - 1000), threshold: 50, model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } });
+  const cancelled = await readBridgeGame(two, selection.id);
+  assert.equal(cancelled.endReason, "SELECTION_TIMEOUT"); assert.equal(cancelled.opponentWord, null);
+  const race = await prisma.bridgeGame.create({ data: { mode: "RACE", status: "ACTIVE", playerOneId: one, playerTwoId: two, playerOneWord: "پسته", playerTwoWord: "کفش", playerOneChain: [{ word: "پسته", targetScore: 0, edgeScore: null }, { word: "بادام", targetScore: 60, edgeScore: 80 }], playerTwoChain: [{ word: "کفش", targetScore: 0, edgeScore: null }, { word: "بادام", targetScore: 80, edgeScore: 60 }], startedAt: new Date(), deadline: new Date(Date.now() + 150_000), threshold: 50, model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } });
+  const concurrent = await Promise.allSettled([stepBridge(one, race.id, "کفش", 0), stepBridge(two, race.id, "پسته", 0)]);
+  assert.equal(concurrent.filter(result => result.status === "fulfilled").length, 1);
+  const winner = await readBridgeGame(one, race.id);
+  assert.equal(winner.status, "ENDED"); assert.ok([one, two].includes(winner.winnerUserId!));
+  assert.equal(await prisma.competitiveResult.count({ where: { matchKey: `bridge:${race.id}` } }), 1);
+  const disconnected = await prisma.bridgeGame.create({ data: { mode: "RACE", status: "ACTIVE", playerOneId: one, playerTwoId: two, playerOneWord: "پسته", playerTwoWord: "کفش", playerOneChain: [{ word: "پسته", targetScore: 0, edgeScore: null }], playerTwoChain: [{ word: "کفش", targetScore: 0, edgeScore: null }], startedAt: new Date(), deadline: new Date(Date.now() + 150_000), playerOneHeartbeat: new Date(Date.now() - 31_000), playerTwoHeartbeat: new Date(), threshold: 50, model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } });
+  const forfeited = await readBridgeGame(one, disconnected.id);
+  assert.equal(forfeited.winnerUserId, two); assert.equal(forfeited.endReason, "DISCONNECTED");
+  const lateDiscovery = await prisma.bridgeGame.create({ data: { mode: "RACE", status: "ACTIVE", playerOneId: one, playerTwoId: two, playerOneWord: "پسته", playerTwoWord: "کفش", playerOneChain: [{ word: "پسته", targetScore: 90, edgeScore: null }], playerTwoChain: [{ word: "کفش", targetScore: 0, edgeScore: null }], startedAt: new Date(Date.now() - 151_000), deadline: new Date(Date.now() - 1_000), playerOneHeartbeat: new Date(Date.now() - 40_000), playerTwoHeartbeat: new Date(), threshold: 72.75, model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } });
+  const lateResult = await readBridgeGame(one, lateDiscovery.id);
+  assert.equal(lateResult.winnerUserId, two); assert.equal(lateResult.endReason, "DISCONNECTED");
+  const tied = await prisma.bridgeGame.create({ data: { mode: "RACE", status: "ACTIVE", playerOneId: one, playerTwoId: two, playerOneWord: "پسته", playerTwoWord: "کفش", playerOneChain: [{ word: "پسته", targetScore: 0, edgeScore: null }], playerTwoChain: [{ word: "کفش", targetScore: 0, edgeScore: null }], startedAt: new Date(Date.now() - 151_000), deadline: new Date(Date.now() - 1), threshold: 50, model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } });
+  await assert.rejects(() => stepBridge(one, tied.id, "بادام", 0));
+  assert.equal((await prisma.bridgeGame.findUniqueOrThrow({ where: { id: tied.id } })).status, "ENDED");
+  const draw = await readBridgeGame(one, tied.id);
+  assert.equal(draw.winnerUserId, null); assert.equal(draw.endReason, "TIMEOUT");
+  const parallel = await prisma.bridgeGame.create({ data: { mode: "RACE", status: "ACTIVE", playerOneId: one, playerTwoId: two, playerOneWord: "پسته", playerTwoWord: "کفش", playerOneChain: [{ word: "پسته", targetScore: 0, edgeScore: null }], playerTwoChain: [{ word: "کفش", targetScore: 0, edgeScore: null }], startedAt: new Date(), deadline: new Date(Date.now() + 150_000), threshold: 50, model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } });
+  const moves = await Promise.allSettled([stepBridge(one, parallel.id, "بادام", 0), stepBridge(two, parallel.id, "بادام", 0)]);
+  assert.equal(moves.filter(result => result.status === "fulfilled").length, 2);
+  const bothMoved = await readBridgeGame(one, parallel.id);
+  assert.equal(bothMoved.chain.length, 2); assert.equal(bothMoved.opponentChain.length, 2);
+  const pairs = [["پسته", "بادام", true], ["بادام", "کفش", false]] as const;
+  for (const [a, b, accepted] of pairs) {
+    const [firstWord, secondWord] = [a, b].sort();
+    await prisma.bridgeEdgeJudgment.upsert({ where: { firstWord_secondWord_model_version: { firstWord, secondWord, model: BRIDGE_JUDGE_MODEL, version: BRIDGE_JUDGE_VERSION } }, create: { firstWord, secondWord, model: BRIDGE_JUDGE_MODEL, version: BRIDGE_JUDGE_VERSION, accepted }, update: { accepted } });
+  }
+  const hybrid = await prisma.bridgeGame.create({ data: { mode: "PRACTICE", status: "ACTIVE", playerOneId: one, playerOneWord: "پسته", playerTwoWord: "کفش", playerOneChain: [{ word: "پسته", targetScore: 0, edgeScore: null }], startedAt: new Date(), threshold: 72.75, model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } });
+  const reviewed = await stepBridge(one, hybrid.id, "بادام", 0);
+  assert.equal(reviewed.chain.at(-1)?.reviewed, true);
+  await assert.rejects(() => stepBridge(one, hybrid.id, "کفش", reviewed.version));
+  assert.equal((await readBridgeGame(one, hybrid.id)).chain.length, 2);
+  console.log("bridge integration: selection privacy, authorization, threshold, undo, stale version, winner, rating, timeout and cancellation passed");
+}
+main().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => prisma.$disconnect());

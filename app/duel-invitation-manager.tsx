@@ -21,10 +21,10 @@ export function useDuelInvitations({ userId, onJoin, beforeAccept, onError }: {
     if (version < appliedSequence.current) return;
     appliedSequence.current = version;
     setState(data);
-    const accepted = data.invites.find(i => i.status === "ACCEPTED" && (i.connectionId || i.countryRaceId) && (i.countryRace || i.connection)?.status !== "ENDED" && !joined.current.has(i.id));
+    const accepted = data.invites.find(i => i.status === "ACCEPTED" && (i.connectionId || i.countryRaceId || i.bridgeGameId) && (i.bridgeGame || i.countryRace || i.connection)?.status !== "ENDED" && !joined.current.has(i.id));
     if (!accepted || joining.current) return;
     joining.current = true;
-    try { await latest.current.onJoin((accepted.countryRaceId || accepted.connectionId)!, accepted.id, accepted.gameKind || "LETTER_DUEL"); joined.current.add(accepted.id); }
+    try { await latest.current.onJoin((accepted.bridgeGameId || accepted.countryRaceId || accepted.connectionId)!, accepted.id, accepted.gameKind || "LETTER_DUEL"); joined.current.add(accepted.id); }
     catch (e) { latest.current.onError(e instanceof Error ? e.message : "ورود به بازی انجام نشد"); }
     finally { joining.current = false; }
   }, []);
@@ -37,7 +37,7 @@ export function useDuelInvitations({ userId, onJoin, beforeAccept, onError }: {
       await receive(data.invitations, version);
     } finally { polling.current = false; }
   }, [receive, userId]);
-  const watchingInvite = Boolean(state?.invites.some(i => i.status === "PENDING" || i.status === "ACCEPTED" && (i.connection?.status === "WAITING" || i.countryRace?.status === "WAITING")));
+  const watchingInvite = Boolean(state?.invites.some(i => i.status === "PENDING" || i.status === "ACCEPTED" && (i.connection?.status === "WAITING" || i.countryRace?.status === "WAITING" || i.bridgeGame?.status === "WAITING")));
   useEffect(() => {
     if (!userId) return;
     let stopped = false;

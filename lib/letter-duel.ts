@@ -115,6 +115,7 @@ export async function judgeWord(word: string) {
   const response = await fetch(process.env.JEV_API_URL || "https://openrouter.ai/api/alpha/decisions", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: process.env.JEV_MODEL || "typesafe/jev-1.13", state: { word, language: "Persian" }, questions: { verdict: { type: "choice", instructions: "Judge whether word is a real, meaningful, standalone Persian word. Accept standard inflected forms and proper names commonly used in Persian, including Persian and Arabic-origin given names. Reject only gibberish, multi-word phrases, or invalid foreign transliterations.", criteria: { ACCEPT: "A real meaningful Persian word or a valid proper name in Persian.", REJECT: "Not a real standalone Persian word or proper name." } } } }), signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error("JEV_UNAVAILABLE");
   const payload = await response.json() as { answers?: { verdict?: { choice?: string } } };
+  if (!["ACCEPT", "REJECT"].includes(payload.answers?.verdict?.choice || "")) throw new Error("JEV_UNAVAILABLE");
   const accepted = payload.answers?.verdict?.choice === "ACCEPT";
   const reason = accepted ? "واژهٔ معتبر فارسی است." : "این مورد یک واژهٔ معتبر فارسی نیست.";
   await prisma.letterDuelWordJudgment.upsert({ where: { word }, create: { word, accepted, reason, judgeVersion: JUDGE_VERSION }, update: { accepted, reason, judgeVersion: JUDGE_VERSION } });

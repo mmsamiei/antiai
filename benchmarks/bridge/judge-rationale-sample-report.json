@@ -1,0 +1,86 @@
+{
+  "model": "openai/gpt-4.1-mini",
+  "note": "Exploratory sample: pairs already examined. Not a validation set.",
+  "rows": [
+    {
+      "a": "پا",
+      "b": "دست",
+      "expected": true,
+      "accepted": true,
+      "reason": "هر دو عضو بدن و اندام حرکتی هستند",
+      "durationMs": 1280
+    },
+    {
+      "a": "انگشت",
+      "b": "انگشتر",
+      "expected": true,
+      "accepted": true,
+      "reason": "جزء و کل",
+      "durationMs": 1117
+    },
+    {
+      "a": "نان",
+      "b": "گندم",
+      "expected": true,
+      "accepted": true,
+      "reason": "جزء و کل",
+      "durationMs": 1064
+    },
+    {
+      "a": "قفل",
+      "b": "کلید",
+      "expected": true,
+      "accepted": true,
+      "reason": "جزء و کل",
+      "durationMs": 1059
+    },
+    {
+      "a": "نجار",
+      "b": "الوار",
+      "expected": true,
+      "accepted": true,
+      "reason": "جزء و کل (نجار با استفاده از الوار کار می‌کند)",
+      "durationMs": 1061
+    },
+    {
+      "a": "سنگ",
+      "b": "سنگر",
+      "expected": false,
+      "accepted": true,
+      "reason": "جزء و کل",
+      "durationMs": 885
+    },
+    {
+      "a": "سرب",
+      "b": "سرباز",
+      "expected": false,
+      "accepted": true,
+      "reason": "جزء و کل",
+      "durationMs": 955
+    },
+    {
+      "a": "نعل",
+      "b": "نعلبکی",
+      "expected": false,
+      "accepted": true,
+      "reason": "جزء و کل",
+      "durationMs": 1017
+    },
+    {
+      "a": "قند",
+      "b": "قنداق",
+      "expected": false,
+      "accepted": false,
+      "reason": "این دو واژه از نظر معنایی مستقل و متفاوت هستند و رابطهٔ طبیعی مشخصی ندارند",
+      "durationMs": 981
+    },
+    {
+      "a": "خار",
+      "b": "خارج",
+      "expected": false,
+      "accepted": false,
+      "reason": "این دو واژه از نظر معنایی متفاوت و مستقل هستند و رابطهٔ مشخص و طبیعی ندارند.",
+      "durationMs": 1266
+    }
+  ]
+}

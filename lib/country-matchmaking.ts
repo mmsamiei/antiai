@@ -1,3 +1,4 @@
+import { BRIDGE_MODEL, BRIDGE_MODEL_VERSION, BRIDGE_JUDGE_MODEL, BRIDGE_JUDGE_VERSION, bridgeThreshold } from "./bridge-core";
 import { randomInt } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
@@ -32,11 +33,12 @@ async function onlineSet(tx: Tx, userIds: string[], now: Date) {
 }
 
 async function gameBusySet(tx: Tx, userIds: string[]) {
-  const [duels, races] = await Promise.all([
+  const [duels, races, bridges] = await Promise.all([
     tx.letterDuelConnection.findMany({ where: { status: { in: ["WAITING", "ACTIVE"] }, OR: [{ playerOneId: { in: userIds } }, { playerTwoId: { in: userIds } }] }, select: { playerOneId: true, playerTwoId: true } }),
     tx.countryRace.findMany({ where: { status: { in: ["WAITING", "ACTIVE"] }, OR: [{ playerOneId: { in: userIds } }, { playerTwoId: { in: userIds } }] }, select: { playerOneId: true, playerTwoId: true } }),
+    tx.bridgeGame.findMany({ where: { mode: "RACE", status: { in: ["WAITING", "SELECTING", "ACTIVE"] }, OR: [{ playerOneId: { in: userIds } }, { playerTwoId: { in: userIds } }] }, select: { playerOneId: true, playerTwoId: true } }),
   ]);
-  return new Set([...duels, ...races].flatMap(row => [row.playerOneId, row.playerTwoId]));
+  return new Set([...duels, ...races, ...bridges].flatMap(row => [row.playerOneId, row.playerTwoId]));
 }
 
 async function userCanMatch(tx: Tx, userId: string, now: Date) {
@@ -60,11 +62,12 @@ async function cancelSearchTx(tx: Tx, searchId: string, status: "CANCELLED" | "E
 
 async function makeMatchRoomTx(tx: Tx, senderId: string, recipientId: string, now: Date, searchId?: string, offerId?: string, gameType: MatchGameType = "COUNTRY") {
   await lockUsers(tx, [senderId, recipientId]);
-  const pool = gameType === "LETTER_DUEL" ? [] : datasetFor(gameType);
-  const race = gameType === "LETTER_DUEL" ? null : await tx.countryRace.create({ data: { gameType, playerOneId: senderId, playerTwoId: recipientId, targetId: pool[randomInt(pool.length)].id } });
+  const pool = gameType === "LETTER_DUEL" || gameType === "BRIDGE" ? [] : datasetFor(gameType);
+  const race = gameType === "LETTER_DUEL" || gameType === "BRIDGE" ? null : await tx.countryRace.create({ data: { gameType, playerOneId: senderId, playerTwoId: recipientId, targetId: pool[randomInt(pool.length)].id } });
   const connection = gameType === "LETTER_DUEL" ? await tx.letterDuelConnection.create({ data: { mode: "PRIVATE", status: "WAITING", playerOneId: senderId, playerTwoId: recipientId } }) : null;
+  const bridge = gameType === "BRIDGE" ? await tx.bridgeGame.create({ data: { mode: "RACE", playerOneId: senderId, playerTwoId: recipientId, threshold: bridgeThreshold(), model: BRIDGE_MODEL, modelVersion: BRIDGE_MODEL_VERSION, judgeModel: BRIDGE_JUDGE_MODEL, judgeVersion: BRIDGE_JUDGE_VERSION } }) : null;
   const invite = await tx.duelInvite.create({ data: {
-    source: "MATCHING", gameKind: matchGameConfig[gameType].inviteKind, senderId, recipientId, countryRaceId: race?.id, connectionId: connection?.id,
+    source: "MATCHING", gameKind: matchGameConfig[gameType].inviteKind, senderId, recipientId, countryRaceId: race?.id, connectionId: connection?.id, bridgeGameId: bridge?.id,
     status: "ACCEPTED", expiresAt: new Date(+now + MATCH_OFFER_MS), respondedAt: now,
     startDeadline: new Date(+now + MATCH_OFFER_MS),
   } });
@@ -73,10 +76,11 @@ async function makeMatchRoomTx(tx: Tx, senderId: string, recipientId: string, no
   if (searchId && race) await tx.countryMatchSearch.update({ where: { id: searchId }, data: { matchedRaceId: race.id } });
   if (offerId) await tx.countryMatchOffer.update({ where: { id: offerId }, data: { status: "ACCEPTED", respondedAt: now, raceId: race?.id } });
   await tx.countryMatchOffer.updateMany({ where: { status: "PENDING", OR: [{ senderId: { in: [senderId, recipientId] } }, { recipientId: { in: [senderId, recipientId] } }] }, data: { status: "CANCELLED", respondedAt: now } });
-  return { id: race?.id || connection!.id };
+  return { id: race?.id || bridge?.id || connection!.id };
 }
 
 export async function startCountryMatch(userId: string, gameType: MatchGameType = "COUNTRY") {
+  if (gameType === "BRIDGE") bridgeThreshold();
   return prisma.$transaction(async tx => {
     const now = new Date();
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(728401, 902)`;
@@ -105,15 +109,16 @@ export async function readCountryMatch(userId: string) {
   const tx = prisma;
   {
     const now = new Date();
-    const [search, incoming, room, duel] = await Promise.all([
+    const [search, incoming, room, duel, bridge] = await Promise.all([
       tx.countryMatchSearch.findFirst({ where: { userId }, orderBy: { createdAt: "desc" }, include: { offers: { orderBy: { createdAt: "desc" }, take: 1, include: { sender: { select: { id: true, firstName: true, lastName: true, username: true, showUsername: true, photoUrl: true } }, recipient: { select: { id: true, firstName: true, lastName: true, username: true, showUsername: true, photoUrl: true } } } } } }),
       tx.countryMatchOffer.findFirst({ where: { recipientId: userId, status: "PENDING" }, include: { search: { select: { gameType: true } }, sender: { select: { id: true, firstName: true, lastName: true, username: true, showUsername: true, photoUrl: true } } } }),
       tx.countryRace.findFirst({ where: { status: { in: ["WAITING", "ACTIVE"] }, AND: [{ OR: [{ playerOneId: userId }, { playerTwoId: userId }] }, { OR: [{ matchOffer: { isNot: null } }, { matchedSearch: { isNot: null } }] }] }, select: { id: true, gameType: true } }),
       tx.letterDuelConnection.findFirst({ where: { status: { in: ["WAITING", "ACTIVE"] }, OR: [{ playerOneId: userId }, { playerTwoId: userId }], directInvite: { is: { source: "MATCHING", status: "ACCEPTED" } } }, select: { id: true } }),
+      tx.bridgeGame.findFirst({ where: { mode: "RACE", status: { in: ["WAITING", "SELECTING", "ACTIVE"] }, OR: [{ playerOneId: userId }, { playerTwoId: userId }], invite: { is: { source: "MATCHING", status: "ACCEPTED" } } }, select: { id: true } }),
     ]);
     if (search?.status === "ACTIVE") await tx.countryMatchSearch.updateMany({ where: { id: search.id, status: "ACTIVE" }, data: { lastSeenAt: now } });
     const offer = incoming ? { ...incoming, gameType: matchGameType(incoming.search.gameType), sender: { ...incoming.sender, username: incoming.sender.showUsername ? incoming.sender.username : null } } : null;
-    return { search: search ? { id: search.id, gameType: matchGameType(search.gameType), status: search.status, createdAt: search.createdAt, offer: search.offers[0] ? { id: search.offers[0].id, status: search.offers[0].status, expiresAt: search.offers[0].expiresAt, recipient: publicIdentity(search.offers[0].recipient) } : null } : null, incoming: offer, roomId: room?.id ?? duel?.id ?? null, roomGameKind: room ? matchGameConfig[matchGameType(room.gameType)].inviteKind : duel ? "LETTER_DUEL" as const : null, serverNow: now };
+    return { search: search ? { id: search.id, gameType: matchGameType(search.gameType), status: search.status, createdAt: search.createdAt, offer: search.offers[0] ? { id: search.offers[0].id, status: search.offers[0].status, expiresAt: search.offers[0].expiresAt, recipient: publicIdentity(search.offers[0].recipient) } : null } : null, incoming: offer, roomId: room?.id ?? duel?.id ?? bridge?.id ?? null, roomGameKind: bridge ? "BRIDGE_RACE" as const : room ? matchGameConfig[matchGameType(room.gameType)].inviteKind : duel ? "LETTER_DUEL" as const : null, serverNow: now };
   }
 }
 
@@ -189,7 +194,7 @@ export async function processCountryMatchTick() {
     }
     const waiting = await tx.countryMatchSearch.findMany({ where: { status: "ACTIVE", offers: { none: { status: "PENDING" } } }, orderBy: [{ createdAt: "asc" }, { id: "asc" }] });
     if (!waiting.length) return;
-    for (const gameType of ["COUNTRY", "IRAN_CITY", "LETTER_DUEL", "ANIMAL"] as const) {
+    for (const gameType of ["COUNTRY", "IRAN_CITY", "LETTER_DUEL", "ANIMAL", "BRIDGE"] as const) {
     const sameGame = waiting.filter(search => search.gameType === gameType);
     const oldest = sameGame[0];
     if (!oldest) continue;

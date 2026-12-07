@@ -134,6 +134,15 @@ describe("Phrase Hunt announcement schedule recovery", () => {
     ]);
   });
 
+  it("ensures only evening slots after the daily schedule transition, including after restart", () => {
+    const enabledAt = new Date("2026-11-01T06:30:00Z");
+    const result = phraseHuntChallengeStartsToEnsure(new Date("2026-11-02T07:00:00Z"), enabledAt, null);
+    expect(result.starts.map(date => date.toISOString())).toEqual([
+      "2026-11-01T06:30:00.000Z", "2026-11-01T18:30:00.000Z", "2026-11-02T18:30:00.000Z",
+    ]);
+    expect(phraseHuntChallengeStartsToEnsure(new Date("2026-11-02T07:00:00Z"), enabledAt, result.through).starts).toEqual([]);
+  });
+
   it("recovers across the schedule change and never ensures the obsolete midnight slot", () => {
     const enabledAt = new Date("2026-10-16T20:52:00Z");
     const before = phraseHuntChallengeStartsToEnsure(new Date("2026-10-17T12:00:00Z"), enabledAt, null);

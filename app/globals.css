@@ -2145,3 +2145,54 @@ input {
 .code-login-link { display: block; text-align: center; text-decoration: none; }
 .loading-screen:has(.code-login) { height: auto; min-height: 100dvh; padding: 32px 16px; box-sizing: border-box; }
 .code-login-reference { display: inline-block; direction: ltr; font-family: monospace; letter-spacing: 1px; color: var(--text); }
+
+.bridge-mode { display: grid; gap: 12px; margin-top: 24px; }
+.bridge-mode button { min-height: 52px; }
+.bridge-screen .search-row { margin: 20px 0 12px; }
+.bridge-chain { margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow-wrap: anywhere; }
+.bridge-chain h2 { margin: 0; font-size: 16px; }
+.bridge-chain p { line-height: 2.1; }
+.bridge-chain small { color: var(--muted); }
+.bridge-screen > button.secondary { margin: 0 0 8px 8px; padding: 10px 14px; }
+
+/* Bridge game */
+.game-card.bridge-card { border-color: #356a78; background: linear-gradient(130deg, #173743, #172332); }
+.bridge-screen { position: relative; }
+.bridge-help { margin-bottom: 16px; color: var(--muted); font-size: 13px; }
+.bridge-help summary { cursor: pointer; color: #9de4e0; }
+.bridge-help p, .bridge-caption { line-height: 1.9; }
+.bridge-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 20px; border: 1px solid #428e96; border-radius: 22px; background: linear-gradient(135deg, #173e48, #172637); }
+.bridge-route div { min-width: 0; display: grid; gap: 7px; }
+.bridge-route div:last-child { text-align: left; }
+.bridge-route small { color: #a8c8cd; }
+.bridge-route strong { font-size: clamp(20px, 6vw, 28px); overflow-wrap: anywhere; }
+.bridge-route > span { color: #8ce1d8; font-size: 26px; }
+.bridge-caption { color: var(--muted); font-size: 13px; }
+.bridge-chain-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bridge-score { color: var(--muted); font-size: 13px; }
+.bridge-steps { display: grid; gap: 8px; padding: 0; margin: 12px 0 0; list-style: none; }
+.bridge-steps li { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #ffffff08; min-width: 0; }
+.bridge-steps li > span { color: #9de4e0; min-width: 24px; }
+.bridge-steps li > div { display: grid; gap: 3px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bridge-steps li.is-current { background: #3d9b9c2b; border: 1px solid #4ea7a5; }
+.bridge-steps small { font-size: 11px; }
+
+.bridge-path { list-style: none; margin: 18px 0 0; padding: 0; }
+.bridge-path-step, .bridge-path-destination { position: relative; display: flex; gap: 14px; align-items: flex-start; min-width: 0; padding-bottom: 14px; }
+.bridge-path-step::before { content: ""; position: absolute; right: 7px; top: 15px; bottom: -1px; border-right: 2px solid #58bdb4; }
+.bridge-path-step.is-current::before { border-right-style: dashed; height: 30px; bottom: auto; }
+.bridge-path-step.is-reached::before { display: none; }
+.bridge-path-dot { position: relative; z-index: 1; flex: 0 0 16px; width: 16px; height: 16px; margin-top: 13px; border: 3px solid #65c8bf; border-radius: 50%; background: #172637; }
+.bridge-path-step.is-current .bridge-path-dot { background: #8ce1d8; box-shadow: 0 0 0 4px #65c8bf29; }
+.bridge-path-content { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; background: #ffffff08; }
+.bridge-path-step.is-current .bridge-path-content { background: #3d9b9c2b; border: 1px solid #4ea7a5; }
+.bridge-path-word { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; overflow-wrap: anywhere; }
+.bridge-path-word b, .bridge-path-destination b { min-width: 0; overflow-wrap: anywhere; }
+.bridge-path-word small, .bridge-path-destination small { color: #9de4e0; }
+.bridge-proximity { margin-top: 10px; color: #c5d9dc; font-size: 12px; }
+.bridge-proximity-track { height: 5px; margin-top: 7px; background: #ffffff20; border-radius: 9px; overflow: hidden; direction: rtl; }
+.bridge-proximity-track span { display: block; height: 100%; background: #78d9ce; border-radius: inherit; }
+.bridge-path-destination { padding-top: 16px; padding-bottom: 0; }
+.bridge-path-destination .bridge-path-dot { border-color: #edc578; }
+.bridge-path-destination > div { display: grid; gap: 4px; min-width: 0; color: #f2d49b; }
+.bridge-path-destination small { color: #edc578; }

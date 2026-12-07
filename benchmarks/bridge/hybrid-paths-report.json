@@ -1,0 +1,172 @@
+{
+  "model": "typesafe/jev-1.13",
+  "createdAt": "2026-11-01T22:00:21.449Z",
+  "note": "Exploratory: judge prompt and some pairs were examined before this run; this is not a blind or independent confirmation. Only the decision criterion was evaluated, not live latency.",
+  "reviewRule": "reject below 55; review scores 55 to below 82 or overlapping words; accept remaining scores",
+  "sensitivity": 1,
+  "specificity": null,
+  "balancedAccuracy": null,
+  "reviewed": 15,
+  "errors": [],
+  "rows": [
+    {
+      "a": "پسته",
+      "b": "بادام",
+      "score": 77.13,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 0,
+      "reviewed": true,
+      "durationMs": 671
+    },
+    {
+      "a": "بادام",
+      "b": "درخت",
+      "score": 71.24,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 0,
+      "reviewed": true,
+      "durationMs": 504
+    },
+    {
+      "a": "درخت",
+      "b": "چوب",
+      "score": 80.97,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 0,
+      "reviewed": true,
+      "durationMs": 507
+    },
+    {
+      "a": "چوب",
+      "b": "صندلی",
+      "score": 71.5,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 0,
+      "reviewed": true,
+      "durationMs": 486
+    },
+    {
+      "a": "کفش",
+      "b": "پا",
+      "score": 80.09,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 1,
+      "reviewed": true,
+      "durationMs": 256
+    },
+    {
+      "a": "پا",
+      "b": "دست",
+      "score": 74.98,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 1,
+      "reviewed": true,
+      "durationMs": 254
+    },
+    {
+      "a": "دست",
+      "b": "انگشت",
+      "score": 77.21,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 1,
+      "reviewed": true,
+      "durationMs": 233
+    },
+    {
+      "a": "انگشت",
+      "b": "انگشتر",
+      "score": 80.03,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 1,
+      "reviewed": true,
+      "durationMs": 321
+    },
+    {
+      "a": "باران",
+      "b": "آب",
+      "score": 72.57,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 2,
+      "reviewed": true,
+      "durationMs": 320
+    },
+    {
+      "a": "آب",
+      "b": "رود",
+      "score": 62.35,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 2,
+      "reviewed": true,
+      "durationMs": 269
+    },
+    {
+      "a": "رود",
+      "b": "دریا",
+      "score": 59.91,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 2,
+      "reviewed": true,
+      "durationMs": 277
+    },
+    {
+      "a": "دریا",
+      "b": "ماهی",
+      "score": 78.33,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 2,
+      "reviewed": true,
+      "durationMs": 273
+    },
+    {
+      "a": "کتاب",
+      "b": "مدرسه",
+      "score": 70.04,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 3,
+      "reviewed": true,
+      "durationMs": 229
+    },
+    {
+      "a": "مدرسه",
+      "b": "معلم",
+      "score": 78.17,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 3,
+      "reviewed": true,
+      "durationMs": 220
+    },
+    {
+      "a": "معلم",
+      "b": "دانشجو",
+      "score": 70.18,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 3,
+      "reviewed": true,
+      "durationMs": 219
+    },
+    {
+      "a": "دانشجو",
+      "b": "دانشگاه",
+      "score": 86.23,
+      "accepted": true,
+      "expected": true,
+      "pathIndex": 3,
+      "reviewed": false
+    }
+  ]
+}

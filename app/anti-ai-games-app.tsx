@@ -13,6 +13,7 @@ import {
 import { geoRaceConfig, type GeoRaceType } from "@/lib/geo-race-config";
 import { useGeographySearch } from "@/lib/use-geography-search";
 import CountryRace from "./country-race";
+import BridgeGame from "./bridge-game";
 import CountryChallenge from "./country-challenge";
 import { CountryMatchBanner, useCountryMatchmaking, type MatchState } from "./country-matchmaking";
 import LetterDuelPractice, { LetterDuelMode } from "./letter-duel-practice";
@@ -41,6 +42,7 @@ type GameType =
   | "ADJECTIVE_RAIN"
   | "SEMANTRIS"
   | "LETTER_DUEL";
+type LeaderboardGameType = GameType | "BRIDGE";
 type PublicItem = { id: string; name: string; emoji?: string; photo?: ItemPhoto; detail?: string; provinceName?: string; description?: string };
 type Guess = PublicItem & { rank: number; distance?: number; createdAt: string };
 type PhraseGuess = { id: string; name: string; score: number; createdAt: string };
@@ -137,7 +139,7 @@ type PublicProfile = {
     };
   };
 };
-type Screen = "feedback" | "duel-mode" | "duel-practice" | "country-race" | "country-mode" | "country-challenge" | "home" | "play" | "duel" | "word-weaver" | "leaderboard" | "players";
+type Screen = "bridge-mode" | "bridge-game" | "feedback" | "duel-mode" | "duel-practice" | "country-race" | "country-mode" | "country-challenge" | "home" | "play" | "duel" | "word-weaver" | "leaderboard" | "players";
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const TELEGRAM_BOT_USERNAME = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "";
 function formatAnimalDistance(distance?: number) {
@@ -164,7 +166,7 @@ const gameMeta: Record<
   PHRASE_HUNT: {
     title: "معناجو",
     icon: "💭",
-    description: "چالش مشترک؛ هر روز ساعت ۱۰ صبح و ۱۰ شب",
+    description: "چالش مشترک؛ هر روز ساعت ۱۰ شب",
     hint: "یک واژه یا عبارت بنویس…",
   },
   ADJECTIVE: {
@@ -238,16 +240,21 @@ export default function AntiAiGamesApp() {
   const [onlineCount, setOnlineCount] = useState<number | null>(null);
   const [randomDuelWaiting, setRandomDuelWaiting] = useState(false);
   const [phraseOnboardingRequired, setPhraseOnboardingRequired] = useState(false);
-  const [leaderboardType, setLeaderboardType] = useState<GameType>("IRAN_CITY");
+  const [leaderboardType, setLeaderboardType] = useState<LeaderboardGameType>("IRAN_CITY");
   const [profileUserId, setProfileUserId] = useState<string | null>(null);
   const [directDuelId, setDirectDuelId] = useState<string | null>(null);
   const [raceId, setRaceId] = useState<string | null>(null);
+  const [bridgeId, setBridgeId] = useState<string | null>(null);
   const presenceClientId = useRef("");
   const [inviteRecipient, setInviteRecipient] = useState<string | null>(null);
   const [inviteGameChoice, setInviteGameChoice] = useState<InviteGame | null>(null);
   useBackHandler(() => setInviteRecipient(null), Boolean(inviteRecipient), 50);
   const multiplayerLeave = useRef<null | (() => Promise<void>)>(null);
   const countryMatch = useCountryMatchmaking({ userId: user ? String(user.id) : null, onError: setError, onMatch: (roomId, gameKind) => {
+    if (gameKind === "BRIDGE_RACE") {
+      if (bridgeId === roomId && screen === "bridge-game") return;
+      setBridgeId(roomId); setProfileUserId(null); setInviteRecipient(null); previousScreens.current = []; setScreen("bridge-game"); return;
+    }
     if (gameKind === "LETTER_DUEL") {
       if (directDuelId === roomId && screen === "duel") return;
       setDirectDuelId(roomId); setProfileUserId(null); setInviteRecipient(null); previousScreens.current = []; setScreen("duel"); return;
@@ -261,11 +268,12 @@ export default function AntiAiGamesApp() {
     userId: user ? String(user.id) : null,
     onError: setError,
     beforeAccept: async (invite) => {
-      if ((game?.status === "ACTIVE" || screen === "duel" || screen === "duel-practice" || screen === "country-challenge" || screen === "country-race" || screen === "word-weaver") && !window.confirm(`رفتن به ${inviteGameName(invite.gameKind)} با ${playerName(invite.sender)}؟ از صفحهٔ بازی فعلی خارج می‌شوی.`)) return false;
+      if ((game?.status === "ACTIVE" || screen === "duel" || screen === "duel-practice" || screen === "country-challenge" || screen === "country-race" || screen === "word-weaver" || screen === "bridge-game") && !window.confirm(`رفتن به ${inviteGameName(invite.gameKind)} با ${playerName(invite.sender)}؟ از صفحهٔ بازی فعلی خارج می‌شوی.`)) return false;
       if (multiplayerLeave.current) await multiplayerLeave.current();
       return true;
     },
     onJoin: async (connectionId, _inviteId, gameKind) => {
+      if (gameKind === "BRIDGE_RACE") { setBridgeId(connectionId); setProfileUserId(null); setInviteRecipient(null); previousScreens.current = []; setScreen("bridge-game"); return; }
       if (raceId === connectionId && screen === "country-race" || directDuelId === connectionId && screen === "duel") return;
       if (multiplayerLeave.current && screen !== "duel" && screen !== "country-race") await multiplayerLeave.current();
       // Readiness is acknowledged by the mounted duel screen, not by the notification.
@@ -281,7 +289,7 @@ export default function AntiAiGamesApp() {
   });
   const sendDirectInvite = async (recipientId: string, gameKind: InviteGame) => {
     try {
-    if (screen === "duel" || screen === "country-race") {
+    if (screen === "duel" || screen === "country-race" || screen === "bridge-game") {
       if (!window.confirm("از مسابقهٔ فعلی خارج شوی و دعوت تازه بفرستی؟")) return;
       if (multiplayerLeave.current) await multiplayerLeave.current();
     }
@@ -378,7 +386,7 @@ export default function AntiAiGamesApp() {
     if (!user) return;
     const isPlaying = screen === "play" && game?.status === "ACTIVE";
     if (!presenceClientId.current) presenceClientId.current = window.crypto.randomUUID();
-    const context = isPlaying || screen === "duel-practice" || screen === "country-challenge" || screen === "duel" || screen === "country-race" || screen === "word-weaver" ? "GAME" : "MENU";
+    const context = isPlaying || screen === "duel-practice" || screen === "country-challenge" || screen === "duel" || screen === "country-race" || screen === "bridge-game" || screen === "word-weaver" ? "GAME" : "MENU";
     const heartbeat = () => {
       if (document.visibilityState !== "visible") return;
       jsonFetch<{ onlineCount: number; randomDuelWaiting: boolean }>("/api/presence", {
@@ -457,7 +465,7 @@ export default function AntiAiGamesApp() {
   return (
     <BackHandlersContext.Provider value={backHandlers}>
     <main className="shell">
-      {screen !== "duel-practice" && screen !== "play" && screen !== "duel" && screen !== "country-race" && screen !== "country-challenge" && screen !== "word-weaver" && (
+      {screen !== "duel-practice" && screen !== "play" && screen !== "duel" && screen !== "country-race" && screen !== "country-challenge" && screen !== "word-weaver" && screen !== "bridge-game" && (
         <Header
           user={user}
           onHome={exitGame}
@@ -480,10 +488,18 @@ export default function AntiAiGamesApp() {
           onDuel={() => { setDirectDuelId(null); navigate("duel-mode"); }}
           onCountryMode={type => { setGeographyType(type); navigate("country-mode"); }}
           onWordWeaver={() => navigate("word-weaver")}
+          onBridge={() => navigate("bridge-mode")}
           onFeedback={() => navigate("feedback")}
         />
       )}
       {screen === "feedback" && <Feedback userId={String(user.id)} onBack={back} onOpenProfile={setProfileUserId} setError={setError} />}
+      {screen === "bridge-mode" && <section className="country-mode-screen bridge-mode-screen">
+        <div className="section-heading"><button className="icon-button" onClick={back} aria-label="بازگشت">→</button><div><small>پل‌جو</small><h1>یک حالت انتخاب کن</h1></div><span>🌉</span></div>
+        <button className="game-card bridge-card country-mode-card" onClick={() => { setBridgeId(null); navigate("bridge-game"); }}><span className="game-icon">🧭</span><span className="game-copy"><b>تمرین آزاد</b><small>بدون محدودیت زمان، بین دو کلمه پل بساز</small></span><span className="game-arrow">←</span></button>
+        <section className="country-mode-duel"><div className="country-mode-duel-heading"><span className="game-icon">⚔️</span><div className="game-copy"><b>رقابت دونفره</b><small>با کلمه‌های مرتبط زودتر به مقصد برس</small></div></div>{countryMatch.state?.search?.status === "ACTIVE" ? <div className="country-mode-searching"><span>در حال پیدا کردن حریف…</span><button className="secondary" disabled={countryMatch.busy} onClick={() => void countryMatch.action("cancel")}>لغو جست‌وجو</button></div> : <div className="country-mode-actions"><button className="primary" disabled={countryMatch.busy} onClick={() => void countryMatch.action("start", undefined, "BRIDGE")}>پیدا کردن حریف</button><button className="secondary" onClick={() => { setInviteGameChoice("BRIDGE_RACE"); navigate("players"); }}>دعوت از بازیکن آنلاین</button></div>}</section>
+        <button className="game-card bridge-card" onClick={() => { setLeaderboardType("BRIDGE"); navigate("leaderboard"); }}><span className="game-icon">🏆</span><span className="game-copy"><b>جدول رقابتی</b><small>رتبهٔ بازیکن‌های پل‌جو</small></span><span className="game-arrow">←</span></button>
+      </section>}
+      {screen === "bridge-game" && <BridgeGame key={bridgeId || "practice"} id={bridgeId} onExit={() => { setBridgeId(null); setScreen("bridge-mode"); }} setError={setError} registerLeave={handler => { multiplayerLeave.current = handler; }} />}
       {screen === "duel-mode" && <LetterDuelMode state={countryMatch.state} busy={countryMatch.busy} onBack={back} onPractice={() => navigate("duel-practice")} onFind={() => void countryMatch.action("start", undefined, "LETTER_DUEL")} onCancel={() => void countryMatch.action("cancel")} onInvite={() => { setInviteGameChoice("LETTER_DUEL"); navigate("players"); }} />}
       {screen === "duel-practice" && <LetterDuelPractice onBack={back} setError={setError} />}
       {screen === "country-mode" && <CountryModePicker key={geographyType} gameType={geographyType} matchState={countryMatch.state} matchBusy={countryMatch.busy} onBack={back} onChallenge={() => navigate("country-challenge")} onPractice={() => void startGame(geographyType)} onFind={() => void countryMatch.action("start", undefined, geographyType)} onCancel={() => void countryMatch.action("cancel")} onInvite={() => { setInviteGameChoice(geoRaceConfig[geographyType].inviteKind); navigate("players"); }} />}
@@ -493,6 +509,7 @@ export default function AntiAiGamesApp() {
       {inviteRecipient && <div className="game-invite-backdrop" onClick={() => setInviteRecipient(null)}><section className="game-invite-picker" role="dialog" aria-modal="true" aria-label="انتخاب بازی" onKeyDown={e => { if (e.key === "Escape") setInviteRecipient(null); }} onClick={e => e.stopPropagation()}>
         <h2>به کدام بازی دعوت می‌کنی؟</h2>
         <button autoFocus className="primary" disabled={invitations.busy} onClick={() => void sendDirectInvite(inviteRecipient, "LETTER_DUEL")}>دوحرف</button>
+        <button className="primary" disabled={invitations.busy} onClick={() => void sendDirectInvite(inviteRecipient, "BRIDGE_RACE")}>پل‌جو</button>
         <button className="primary" disabled={invitations.busy} onClick={() => void sendDirectInvite(inviteRecipient, "ANIMAL_RACE")}>حیوان‌جوی رقابتی</button>
         <button className="primary" disabled={invitations.busy} onClick={() => void sendDirectInvite(inviteRecipient, "COUNTRY_RACE")}>کشورجوی سرعتی</button>
         <button className="primary" disabled={invitations.busy} onClick={() => void sendDirectInvite(inviteRecipient, "CITY_RACE")}>شهرجوی سرعتی</button>
@@ -541,7 +558,7 @@ export default function AntiAiGamesApp() {
           onClose={back}
         />
       )}
-      {screen !== "duel-practice" && screen !== "play" && screen !== "duel" && screen !== "country-race" && screen !== "country-challenge" && screen !== "word-weaver" && (
+      {screen !== "duel-practice" && screen !== "play" && screen !== "duel" && screen !== "country-race" && screen !== "country-challenge" && screen !== "word-weaver" && screen !== "bridge-game" && (
         <BottomNav invitationCount={invitations.state?.invites.filter(i => i.recipientId === String(user.id) && i.status === "PENDING").length || 0} active={screen} onChange={(next) => next === "home" ? exitGame() : navigate(next)} />
       )}
     </main>
@@ -590,6 +607,7 @@ function Home({
   onDuel,
   onCountryMode,
   onWordWeaver,
+  onBridge,
   onFeedback,
 }: {
   onlineCount: number | null;
@@ -599,6 +617,7 @@ function Home({
   onDuel: () => void;
   onCountryMode: (type: GeoRaceType) => void;
   onWordWeaver: () => void;
+  onBridge: () => void;
   onFeedback: () => void;
 }) {
   const [otherGamesOpen, setOtherGamesOpen] = useState(false);
@@ -642,6 +661,7 @@ function Home({
             <span className="game-arrow">←</span>
           </button>
         ))}
+        <button className="game-card bridge-card" disabled={busy} onClick={onBridge}><span className="game-icon">🌉</span><span className="game-copy"><b>پل‌جو</b><small>با کلمه‌ها از یک واژه به واژهٔ دیگر پل بزن</small></span><span className="game-arrow">←</span></button>
         <button className="game-card feedback-card" onClick={onFeedback}><span className="game-icon">💡</span><span className="game-copy"><b>نظرجو</b><small>پیشنهاد بده، باگ گزارش کن و در بهترشدن بازی سهیم شو</small></span><span className="game-arrow">←</span></button>
       </section>
       <section className={`other-games ${otherGamesOpen ? "is-open" : ""}`}>
@@ -1090,7 +1110,7 @@ function Play({
         title: "راهنمای معناجو",
         steps: [
           "برای همه یک عبارت پنهان مشترک انتخاب شده؛ هر واژه یا عبارت کوتاهی را که به ذهنت می‌رسد بنویس.",
-          "چالش هر روز ساعت ۱۰ صبح و ۱۰ شب به وقت تهران عوض می‌شود. تا آن زمان می‌توانی حدس‌هایت را ادامه بدهی.",
+          "چالش هر روز ساعت ۱۰ شب به وقت تهران عوض می‌شود. تا آن زمان می‌توانی حدس‌هایت را ادامه بدهی.",
           "امتیاز نزدیکی از صفر تا صد است؛ هم‌معنی و بازگویی نزدیک امتیاز بیشتری می‌گیرد.",
           "امتیاز فقط راهنماست؛ با نوشتن خود عبارت یا معادل ثبت‌شده برنده می‌شوی و ۱۰۰ می‌گیری.",
           "فقط بهترین امتیاز هر چالش در مجموع هفتگی و کلی تو حساب می‌شود. برای دیدن پاسخ باید خود عبارت یا معادل ثبت‌شده را پیدا کنی.",
@@ -1204,7 +1224,7 @@ function Play({
       )}
       {isPhraseHunt && game.challenge && (
         <div className="phrase-challenge-info">
-          <div><b>چالش مشترک معناجو</b><span>{game.challenge.endsAt === "2026-10-18T19:30:00.000Z" ? "چالش بعدی امشب ساعت ۲۳:۰۰ · به وقت تهران" : "تعویض عبارت: ۱۰ صبح و ۱۰ شب · به وقت تهران"}</span></div>
+          <div><b>چالش مشترک معناجو</b><span>{game.challenge.endsAt === "2026-10-18T19:30:00.000Z" ? "چالش بعدی امشب ساعت ۲۳:۰۰ · به وقت تهران" : "تعویض عبارت: ۱۰ شب · به وقت تهران"}</span></div>
           <strong dir="ltr">{[Math.floor(challengeSeconds / 3600), Math.floor(challengeSeconds / 60) % 60, challengeSeconds % 60].map(value => value.toLocaleString("fa-IR", { minimumIntegerDigits: 2 })).join(":")}</strong>
           <small>تا چالش بعدی</small>
           <button className="secondary" onClick={onLeaderboard}>جدول رتبه‌بندی</button>
@@ -1598,15 +1618,15 @@ function Leaderboard({
   onOpenProfile,
   onBack,
 }: {
-  initialType: GameType;
+  initialType: LeaderboardGameType;
   initialChallenge?: boolean;
   onOpenProfile: (userId: string) => void;
   onBack: () => void;
 }) {
   const [period, setPeriod] = useState<"challenge" | "week" | "all">(initialChallenge || initialType === "PHRASE_HUNT" ? "challenge" : "week"),
     [mode, setMode] = useState<"effort" | "skill">("effort"),
-    [type, setType] = useState<GameType>(initialType);
-  const [board, setBoard] = useState<"practice" | "challenge" | "competitive">(initialType === "LETTER_DUEL" ? "competitive" : initialChallenge || initialType === "PHRASE_HUNT" ? "challenge" : "practice");
+    [type, setType] = useState<LeaderboardGameType>(initialType);
+  const [board, setBoard] = useState<"practice" | "challenge" | "competitive">(initialType === "LETTER_DUEL" || initialType === "BRIDGE" ? "competitive" : initialChallenge || initialType === "PHRASE_HUNT" ? "challenge" : "practice");
   const [rows, setRows] = useState<LeaderRow[]>([]),
     [me, setMe] = useState<LeaderRow | null>(null),
     [loading, setLoading] = useState(true);
@@ -1619,7 +1639,7 @@ function Leaderboard({
   const isCountryChallenge = (type === "COUNTRY" || type === "IRAN_CITY" || type === "ANIMAL") && board === "challenge" && period === "challenge";
   const hasChallenges = isPhraseHunt || type === "COUNTRY" || type === "IRAN_CITY" || type === "ANIMAL";
   const isSemantris = type === "SEMANTRIS",
-    isDuel = type === "LETTER_DUEL";
+    isDuel = type === "LETTER_DUEL", isBridge = type === "BRIDGE";
   const onlineIds = useOnlineUsers([...rows.map((row) => row.userId), me?.userId]);
   useEffect(() => {
     let active = true;
@@ -1691,6 +1711,7 @@ function Leaderboard({
             >
               معناتریس
             </button>
+            <button className={isBridge ? "active" : ""} onClick={() => { setType("BRIDGE"); setBoard("competitive"); setChallengeId(""); if (period === "challenge") setPeriod("week"); }}>پل‌جو</button>
             <button
               className={isDuel ? "active" : ""}
               onClick={() => { setType("LETTER_DUEL"); setBoard("competitive"); setChallengeId(""); if (period === "challenge") setPeriod("week"); }}
@@ -1702,9 +1723,9 @@ function Leaderboard({
         <div className="leader-filter-group">
           <span className="leader-filter-label">حالت</span>
           <div className="leader-toggle leader-mode-toggle">
-            {!isPhraseHunt && !isDuel && <button className={board === "practice" ? "active" : ""} onClick={() => { setBoard("practice"); setPeriod("week"); }}>تمرین</button>}
+            {!isPhraseHunt && !isDuel && !isBridge && <button className={board === "practice" ? "active" : ""} onClick={() => { setBoard("practice"); setPeriod("week"); }}>تمرین</button>}
             {hasChallenges && <button className={board === "challenge" ? "active" : ""} onClick={() => { setBoard("challenge"); setPeriod("challenge"); }}>چالش</button>}
-            {(type === "COUNTRY" || type === "IRAN_CITY" || type === "ANIMAL" || isDuel) && <button className={board === "competitive" ? "active" : ""} onClick={() => setBoard("competitive")}>رقابتی</button>}
+            {(type === "COUNTRY" || type === "IRAN_CITY" || type === "ANIMAL" || isDuel || isBridge) && <button className={board === "competitive" ? "active" : ""} onClick={() => setBoard("competitive")}>رقابتی</button>}
           </div>
         </div>
         {board === "practice" && (
